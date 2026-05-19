@@ -2,561 +2,1205 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
---white:#ffffff;--off-white:#f7f7f5;--light:#f0efe9;--border:#e8e7e1;--muted:#9e9b90;--text:#1a1916;--accent:#2d5a3d;--accent-light:#e8f0ea;--accent-mid:#4a8c62;--warm:#8b6914;--warm-light:#fdf6e3;--red:#c0392b;--red-light:#fdf0ef;--blue:#1a4a7a;--blue-light:#eef4fb;
-}
-body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);min-height:100vh;overflow-x:hidden}
+:root{--w:#fff;--off:#f8f8f6;--light:#f1f0ea;--border:#e5e4de;--muted:#9a978d;--text:#181815;--acc:#2c5f3e;--accl:#e6f0e9;--accm:#4a8f62;--warm:#7a5c10;--warml:#fdf4e0;--blue:#1a3f72;--bluel:#eaf0f9;--red:#b83228;--redl:#fdf0ee;--purp:#4a2878;--purpl:#f0ebfc}
+body{font-family:'DM Sans',sans-serif;background:var(--w);color:var(--text);min-height:100vh}
 
 /* LOGIN */
-#login-screen{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--white);flex-direction:column;gap:0}
-.login-top{text-align:center;margin-bottom:48px}
-.login-logo{font-family:'DM Serif Display',serif;font-size:13px;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;margin-bottom:16px}
-.login-title{font-family:'DM Serif Display',serif;font-size:42px;color:var(--text);line-height:1.1;margin-bottom:6px}
-.login-sub{font-size:14px;color:var(--muted);font-weight:300}
-.login-form{width:320px;display:flex;flex-direction:column;gap:12px}
-.login-field{display:flex;flex-direction:column;gap:6px}
-.login-field label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.login-field input{padding:12px 16px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border-color 0.15s}
-.login-field input:focus{border-color:var(--accent)}
-.login-error{font-size:12px;color:var(--red);display:none;padding:8px 12px;background:var(--red-light);border-radius:6px}
-.login-btn{margin-top:8px;padding:13px;background:var(--text);color:white;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;letter-spacing:0.02em;transition:opacity 0.15s}
-.login-btn:hover{opacity:0.85}
-.login-squirrel{font-size:32px;margin-bottom:12px}
+#ls{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:0;background:var(--w)}
+.l-logo{font-family:'DM Serif Display',serif;font-size:38px;color:var(--text);margin-bottom:4px;text-align:center}
+.l-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:40px;letter-spacing:0.03em}
+.l-emoji{font-size:36px;text-align:center;margin-bottom:14px}
+.l-form{width:300px;display:flex;flex-direction:column;gap:10px}
+.l-field label{display:block;font-size:10px;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:5px}
+.l-field input{width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);outline:none;transition:border-color 0.15s}
+.l-field input:focus{border-color:var(--acc)}
+.l-err{font-size:12px;color:var(--red);background:var(--redl);padding:8px 12px;border-radius:6px;display:none}
+.l-btn{padding:12px;background:var(--text);color:#fff;border:none;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;margin-top:4px;transition:opacity 0.15s}
+.l-btn:hover{opacity:0.82}
 
 /* APP */
-#app-screen{display:none;min-height:100vh;background:var(--off-white)}
-.app-nav{background:var(--white);border-bottom:1px solid var(--border);padding:0 48px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.nav-brand{font-family:'DM Serif Display',serif;font-size:17px;color:var(--text);display:flex;align-items:center;gap:8px}
-.nav-brand span{font-size:18px}
-.nav-tabs{display:flex;gap:4px}
-.nav-tab{padding:7px 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all 0.15s}
-.nav-tab.active{background:var(--text);color:white}
-.nav-tab:hover:not(.active){background:var(--light);color:var(--text)}
-.nav-user{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
-.nav-avatar{width:28px;height:28px;border-radius:50%;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--accent)}
+#app{display:none;min-height:100vh;background:var(--off)}
+.topbar{background:var(--w);border-bottom:1px solid var(--border);height:54px;display:flex;align-items:center;padding:0 32px;justify-content:space-between;position:sticky;top:0;z-index:200}
+.tb-brand{font-family:'DM Serif Display',serif;font-size:16px;display:flex;align-items:center;gap:7px}
+.tb-tabs{display:flex;gap:3px}
+.tb-tab{padding:6px 14px;border-radius:5px;font-size:12px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.tb-tab.on{background:var(--text);color:#fff}
+.tb-tab:hover:not(.on){background:var(--light);color:var(--text)}
+.tb-user{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.tb-av{width:26px;height:26px;border-radius:50%;background:var(--accl);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--acc)}
 
-.section{display:none;padding:40px 48px;max-width:900px;margin:0 auto}
-.section.active{display:block}
+/* LAYOUT */
+.app-body{display:flex;min-height:calc(100vh - 54px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--w);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto}
+.sb-sec{margin-bottom:4px}
+.sb-head{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 18px 5px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 18px;font-size:12px;color:var(--muted);cursor:pointer;border-left:2px solid transparent;transition:all 0.12s;line-height:1.3}
+.sb-item:hover{color:var(--text);background:var(--off)}
+.sb-item.on{color:var(--acc);border-left-color:var(--acc);background:var(--accl);font-weight:500}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background 0.12s}
+.sb-item.on .sb-dot{background:var(--acc)}
+.content{flex:1;overflow-y:auto}
+.page{display:none;padding:36px 40px;max-width:760px}
+.page.on{display:block}
 
 /* TYPOGRAPHY */
-.page-eyebrow{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
-.page-title{font-family:'DM Serif Display',serif;font-size:32px;color:var(--text);line-height:1.15;margin-bottom:4px}
-.page-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:36px}
+.eyebrow{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:6px}
+.pg-title{font-family:'DM Serif Display',serif;font-size:28px;line-height:1.15;margin-bottom:6px}
+.pg-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:28px;max-width:560px}
 
-/* CARDS */
-.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px}
-.card+.card{margin-top:12px}
+/* CONTENT BLOCKS */
+.card{background:var(--w);border:1px solid var(--border);border-radius:10px;padding:22px 24px;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card-title .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-green{background:var(--acc)}
+.dot-blue{background:var(--blue)}
+.dot-warm{background:var(--warm)}
+.dot-red{background:var(--red)}
+.dot-purp{background:var(--purp)}
+p{font-size:13px;line-height:1.7;color:#333;margin-bottom:10px}
+p:last-child{margin-bottom:0}
+strong{font-weight:600;color:var(--text)}
 
-/* ROTEIRO */
-.phase{margin-bottom:32px}
-.phase-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.phase-num{width:28px;height:28px;border-radius:50%;background:var(--text);color:white;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.phase-title{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text)}
-.phase-time{font-size:12px;color:var(--muted);margin-left:auto;background:var(--light);padding:3px 10px;border-radius:20px}
-.topic-list{display:flex;flex-direction:column;gap:8px}
-.topic-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:8px;background:var(--off-white);cursor:pointer;transition:background 0.15s;border:1px solid transparent}
-.topic-item:hover{background:var(--light);border-color:var(--border)}
-.topic-item.done{background:var(--accent-light);border-color:#c5ddc9}
-.topic-check{width:18px;height:18px;border:1.5px solid var(--border);border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all 0.15s}
-.topic-item.done .topic-check{background:var(--accent);border-color:var(--accent);color:white}
-.topic-content{flex:1}
-.topic-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px}
-.topic-detail{font-size:12px;color:var(--muted);line-height:1.5}
-.topic-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-left:8px}
-.tag-high{background:#fde8e6;color:#c0392b}
-.tag-med{background:var(--warm-light);color:var(--warm)}
-.tag-low{background:var(--accent-light);color:var(--accent)}
-.progress-bar-wrap{background:var(--light);border-radius:20px;height:6px;margin-bottom:32px;overflow:hidden}
-.progress-bar{height:6px;border-radius:20px;background:var(--accent);transition:width 0.4s ease}
-.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+/* FORMULA BOX */
+.formula{background:var(--light);border-left:3px solid var(--acc);border-radius:0 7px 7px 0;padding:12px 16px;margin:10px 0;font-size:13px;font-weight:600;color:var(--acc);font-family:'DM Sans',sans-serif}
+.formula span{font-weight:400;color:var(--muted);font-size:12px;margin-left:8px}
 
-/* EXERCICIOS */
-.filter-row{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--white);color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
-.filter-btn.active{background:var(--text);color:white;border-color:var(--text)}
-.filter-btn:hover:not(.active){background:var(--light)}
+/* TABLE */
+.tbl-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:var(--off);padding:9px 12px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.03em;border-bottom:1px solid var(--border);color:var(--muted);text-transform:uppercase}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);line-height:1.4}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--off)}
+.badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:0.04em}
+.b-green{background:var(--accl);color:var(--acc)}
+.b-warm{background:var(--warml);color:var(--warm)}
+.b-red{background:var(--redl);color:var(--red)}
+.b-blue{background:var(--bluel);color:var(--blue)}
 
-.q-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px 28px;margin-bottom:14px}
-.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.q-num{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0.05em}
-.q-theme{font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:2px 9px;border-radius:20px}
-.q-type{font-size:11px;color:var(--muted)}
-.q-text{font-size:14px;line-height:1.65;color:var(--text);margin-bottom:16px;font-weight:400}
-.q-options{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-.q-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.15s;font-size:13px;line-height:1.5}
-.q-opt:hover{border-color:var(--accent-mid);background:var(--accent-light)}
-.q-opt.selected{border-color:var(--accent);background:var(--accent-light)}
-.q-opt.correct{border-color:#27ae60;background:#edfaf2;color:#1a6e3c}
-.q-opt.wrong{border-color:var(--red);background:var(--red-light);color:var(--red)}
-.q-opt-letter{font-weight:600;color:var(--muted);min-width:16px;font-size:12px;margin-top:1px}
-.q-actions{display:flex;gap:8px}
-.q-btn{padding:8px 16px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:var(--white);color:var(--text);transition:all 0.15s}
+/* CONCEPT LIST */
+.clist{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.citem{display:flex;gap:12px;padding:12px 14px;background:var(--off);border-radius:8px;border:1px solid var(--border)}
+.citem-key{font-size:12px;font-weight:600;color:var(--text);min-width:140px;line-height:1.4;flex-shrink:0}
+.citem-val{font-size:12px;color:#444;line-height:1.6}
+
+/* DIFF BOX */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.diff-col{padding:14px 16px;border-radius:8px;border:1px solid var(--border)}
+.diff-col.a{background:#fdf4e0;border-color:#e8d5a0}
+.diff-col.b{background:var(--accl);border-color:#c2d9c8}
+.diff-head{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px}
+.diff-col.a .diff-head{color:var(--warm)}
+.diff-col.b .diff-head{color:var(--acc)}
+.diff-list{list-style:none;display:flex;flex-direction:column;gap:5px}
+.diff-list li{font-size:12px;color:#333;line-height:1.4;padding-left:12px;position:relative}
+.diff-list li::before{content:'•';position:absolute;left:0;color:var(--muted)}
+
+/* HIGHLIGHT */
+.hl{background:var(--warml);border:1px solid #e8d5a0;border-radius:8px;padding:14px 16px;margin:12px 0}
+.hl-head{font-size:11px;font-weight:700;color:var(--warm);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px}
+.hl p{font-size:12px;color:#3a2800;margin-bottom:0}
+
+/* INFO BOX */
+.info{background:var(--bluel);border:1px solid #b8cfeb;border-radius:8px;padding:14px 16px;margin:12px 0}
+.info-head{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px}
+.info p{font-size:12px;color:#0f2a50;margin-bottom:0}
+
+/* PROGRESS */
+.prog-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:28px}
+.prog-card{background:var(--w);border:1px solid var(--border);border-radius:9px;padding:16px;text-align:center}
+.prog-n{font-family:'DM Serif Display',serif;font-size:26px;color:var(--text)}
+.prog-l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* QUIZ */
+.q-card{background:var(--w);border:1px solid var(--border);border-radius:10px;padding:22px 26px;margin-bottom:12px}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.q-n{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.06em}
+.q-theme-tag{font-size:10px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;padding:2px 8px;border-radius:20px}
+.q-text{font-size:13px;line-height:1.65;margin-bottom:14px;font-weight:400;color:var(--text)}
+.q-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.q-opt{display:flex;align-items:flex-start;gap:9px;padding:9px 13px;border:1px solid var(--border);border-radius:7px;cursor:pointer;transition:all 0.14s;font-size:12px;line-height:1.5}
+.q-opt:hover{border-color:var(--accm);background:var(--accl)}
+.q-opt.sel{border-color:var(--acc);background:var(--accl)}
+.q-opt.ok{border-color:#27ae60;background:#edfaf2;color:#1a6e3c;cursor:default}
+.q-opt.nok{border-color:var(--red);background:var(--redl);color:var(--red);cursor:default}
+.q-opt.reveal-ok{border-color:#27ae60;background:#edfaf2;color:#1a6e3c;cursor:default}
+.opt-ltr{font-weight:700;color:var(--muted);min-width:14px;font-size:11px;margin-top:1px}
+.q-acts{display:flex;gap:7px}
+.q-btn{padding:7px 14px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--border);background:var(--w);color:var(--text);transition:all 0.14s}
 .q-btn:hover{background:var(--light)}
-.q-btn.primary{background:var(--text);color:white;border-color:var(--text)}
-.q-btn.primary:hover{opacity:0.85}
-.q-explain{display:none;margin-top:12px;padding:14px;background:var(--blue-light);border-radius:8px;border-left:3px solid var(--blue);font-size:13px;color:#1a2e4a;line-height:1.6}
-.q-explain.show{display:block}
-.q-correct-badge{display:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px}
-.q-correct-badge.show{display:inline-block}
-.q-correct-badge.ok{background:#edfaf2;color:#1a6e3c}
-.q-correct-badge.nok{background:var(--red-light);color:var(--red)}
-
-.q-dissertativa textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);resize:vertical;min-height:80px;outline:none;line-height:1.5}
-.q-dissertativa textarea:focus{border-color:var(--accent)}
-.gabarito{display:none;margin-top:12px;padding:14px;background:var(--warm-light);border-radius:8px;border-left:3px solid var(--warm);font-size:13px;line-height:1.6;color:#4a3000}
+.q-btn.prim{background:var(--text);color:#fff;border-color:var(--text)}
+.q-btn.prim:hover{opacity:0.83}
+.q-btn:disabled{opacity:0.4;cursor:default}
+.q-exp{display:none;margin-top:10px;padding:12px 14px;background:var(--bluel);border-radius:7px;border-left:3px solid var(--blue);font-size:12px;color:#0f2a50;line-height:1.6}
+.q-exp.show{display:block}
+.q-badge{display:none;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.q-badge.show{display:inline-block}
+.q-badge.ok{background:#edfaf2;color:#1a6e3c}
+.q-badge.nok{background:var(--redl);color:var(--red)}
+.q-diss textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:7px;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text);resize:vertical;min-height:70px;outline:none;line-height:1.5;margin-bottom:10px}
+.q-diss textarea:focus{border-color:var(--acc)}
+.gabarito{display:none;margin-top:10px;padding:12px 14px;background:var(--warml);border-radius:7px;border-left:3px solid var(--warm);font-size:12px;line-height:1.6;color:#3a2800;white-space:pre-line}
 .gabarito.show{display:block}
-.gabarito strong{font-weight:600;display:block;margin-bottom:4px;color:var(--warm)}
-
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}
-.stat-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px;text-align:center}
-.stat-n{font-family:'DM Serif Display',serif;font-size:28px;color:var(--text)}
-.stat-l{font-size:12px;color:var(--muted);margin-top:2px}
-
-.section-divider{height:1px;background:var(--border);margin:28px 0}
+.gabarito strong{font-weight:700;display:block;margin-bottom:4px;color:var(--warm)}
+.filter-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.f-btn{padding:5px 13px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid var(--border);background:var(--w);color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.14s}
+.f-btn.on{background:var(--text);color:#fff;border-color:var(--text)}
+.f-btn:hover:not(.on){background:var(--light)}
+.divider{height:1px;background:var(--border);margin:22px 0}
+h3{font-size:14px;font-weight:600;color:var(--text);margin:18px 0 10px}
+h4{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin:14px 0 8px}
+ul,ol{padding-left:18px;display:flex;flex-direction:column;gap:5px}
+li{font-size:12px;color:#333;line-height:1.6}
 </style>
 </head>
 <body>
 
-<div id="login-screen">
-  <div class="login-top">
-    <div class="login-squirrel">🐿️</div>
-    <div class="login-logo">Banco de Estudos</div>
-    <h1 class="login-title">Esquilinho</h1>
-    <p class="login-sub">Bovinocultura de Corte — Material de Prova</p>
-  </div>
-  <div class="login-form">
-    <div class="login-field">
-      <label>Login</label>
-      <input type="text" id="login-input" placeholder="seu login" autocomplete="off">
-    </div>
-    <div class="login-field">
-      <label>Senha</label>
-      <input type="password" id="senha-input" placeholder="sua senha">
-    </div>
-    <div class="login-error" id="login-error">Login ou senha incorretos. Tente novamente.</div>
-    <button class="login-btn" onclick="doLogin()">Entrar →</button>
+<!-- LOGIN -->
+<div id="ls">
+  <div class="l-emoji">🐿️</div>
+  <div class="l-logo">Esquilinho</div>
+  <div class="l-sub">Banco de Estudos — Bovinocultura de Corte</div>
+  <div class="l-form">
+    <div class="l-field"><label>Login</label><input type="text" id="li" placeholder="login" autocomplete="off"></div>
+    <div class="l-field"><label>Senha</label><input type="password" id="si" placeholder="senha"></div>
+    <div class="l-err" id="lerr">Login ou senha incorretos.</div>
+    <button class="l-btn" onclick="login()">Entrar →</button>
   </div>
 </div>
 
-<div id="app-screen">
-  <nav class="app-nav">
-    <div class="nav-brand"><span>🐿️</span> Esquilinho</div>
-    <div class="nav-tabs">
-      <button class="nav-tab active" onclick="showSection('roteiro')">Roteiro</button>
-      <button class="nav-tab" onclick="showSection('exercicios')">Exercícios</button>
+<!-- APP -->
+<div id="app">
+  <div class="topbar">
+    <div class="tb-brand">🐿️ Esquilinho</div>
+    <div class="tb-tabs">
+      <button class="tb-tab on" onclick="showMain('conteudo')">Conteúdo</button>
+      <button class="tb-tab" onclick="showMain('exercicios')">Exercícios</button>
     </div>
-    <div class="nav-user">
-      <div class="nav-avatar">AN</div>
-      <span>anameuamor</span>
-    </div>
-  </nav>
-
-  <!-- ROTEIRO -->
-  <div class="section active" id="roteiro">
-    <div class="page-eyebrow">Plano de estudos</div>
-    <h1 class="page-title">Roteiro para a Prova</h1>
-    <p class="page-desc">Organizado por prioridade e complexidade. Marque os tópicos conforme estudar.</p>
-
-    <div class="progress-label">
-      <span id="prog-text">0 de 22 tópicos concluídos</span>
-      <span id="prog-pct">0%</span>
-    </div>
-    <div class="progress-bar-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
-
-    <!-- FASE 1 -->
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-num">1</div>
-        <div class="phase-title">Fundamentos e Importância da Bovinocultura</div>
-        <div class="phase-time">Começar aqui</div>
-      </div>
-      <div class="topic-list">
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">O que é bovinocultura de corte <span class="topic-tag tag-low">Base</span></div>
-            <div class="topic-detail">Definição, objetivo principal, importância econômica, social e alimentar no Brasil.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Brasil no cenário mundial <span class="topic-tag tag-low">Base</span></div>
-            <div class="topic-detail">Maior exportador de carne, 2º maior rebanho, participação por região, dados ABIEC.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Cadeia produtiva da carne bovina <span class="topic-tag tag-low">Base</span></div>
-            <div class="topic-detail">Etapas desde criação até comercialização, papel da tecnologia, sustentabilidade.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- FASE 2 -->
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-num">2</div>
-        <div class="phase-title">Indicadores Zootécnicos (Fórmulas)</div>
-        <div class="phase-time">Alta chance de cair</div>
-      </div>
-      <div class="topic-list">
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Taxa de natalidade, mortalidade e desmame <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Fórmulas: (nascimentos ÷ matrizes) × 100 | (mortes ÷ total) × 100. Saber calcular!</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Ganho médio diário (GMD) e conversão alimentar <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">GMD = peso total ÷ dias. Conv. alimentar = consumo ÷ ganho de peso. Interpretação.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Taxa de desfrute e taxa de lotação <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Desfrute = (abatidos ÷ rebanho) × 100. Lotação = animais ÷ área(ha). Valores de referência.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Taxa de prenhez, intervalo entre partos, índices zootécnicos <span class="topic-tag tag-med">Médio</span></div>
-            <div class="topic-detail">Indicadores de eficiência reprodutiva. Valores atual × nível intermediário × ótimo (tabela).</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- FASE 3 -->
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-num">3</div>
-        <div class="phase-title">Raças Bovinas — Taurinas, Zebuínas e Sintéticas</div>
-        <div class="phase-time">Alta chance de cair</div>
-      </div>
-      <div class="topic-list">
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Bos taurus vs Bos indicus — diferenças fundamentais <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Presença/ausência de cupim, adaptação climática, resistência a parasitas, gestação (282 vs 292 dias), glândulas sudoríparas.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Raças taurinas: britânicas vs continentais <span class="topic-tag tag-med">Médio</span></div>
-            <div class="topic-detail">Britânicas (Angus, Hereford, Shorthorn): porte médio, precocidade, boa fertilidade. Continentais (Charolês, Limousin, Simental): grande porte, tardias, alta exigência.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Raças zebuínas principais <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Nelore (corte): principal do Brasil, rusticidade. Gir/Gir Leiteiro: leite. Guzerá: dupla aptidão. Brahman, Indubrasil, Tabapuã.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Raças sintéticas (Tauríndicas) <span class="topic-tag tag-med">Médio</span></div>
-            <div class="topic-detail">Brangus, Braford, Canchim, Santa Gertrudis. Combinam rusticidade zebuína com produtividade europeia. Duplo propósito: Normanda, Simental.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Critérios de escolha da raça <span class="topic-tag tag-low">Base</span></div>
-            <div class="topic-detail">Objetivo produtivo, clima, sistema de criação, mercado, disponibilidade alimentar, interação genótipo-ambiente.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- FASE 4 -->
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-num">4</div>
-        <div class="phase-title">Cruzamentos em Gado de Corte</div>
-        <div class="phase-time">Tema complexo — revisar bem</div>
-      </div>
-      <div class="topic-list">
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Heterose: conceito, tipos e cálculo <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Vigor híbrido. Ht = (média mestiços − média pais) ÷ média pais × 100. Heterose individual (hI), materna (hM), paterna (hP). Teorias: dominância, sobredominância, epistasia.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Cruzamento Simples (Industrial) <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Duas raças puras → F1. Heterose 100%. Todos os F1 ao abate (sistema terminal). Necessita manutenção de rebanho puro paralelo para reposição.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Cruzamento Contínuo (Absorvente) <span class="topic-tag tag-med">Médio</span></div>
-            <div class="topic-detail">Substituição gradual de uma raça por outra. Gera animais "puros por cruza" (PC). Indicado para introdução de genética europeia em rebanhos zebuínos.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Cruzamento Rotacionado: 2 raças (67%) e 3 raças (85,7%) <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Alternância de raças paternas por geração. 2 raças: heterose estabiliza ~67%. 3 raças: ~85,7%. Reposição interna de matrizes. Complexidade operacional.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Three-Cross e Cruzamento Terminal <span class="topic-tag tag-med">Médio</span></div>
-            <div class="topic-detail">Touro C sobre vacas F1 (AxB). Heterose individual + materna. Todos os filhos ao abate. Touro terminal = raça grande porte. Rotacionado-terminal: 45-50% rotacionado + 50-55% terminal.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Formação de raças sintéticas (compostas) <span class="topic-tag tag-med">Médio</span></div>
-            <div class="topic-detail">Ex: Santa Gertrudis, Braford, Canchim. Exige rigorosa seleção e controle de endogamia inter-se. Manejo simples após formação. Base genética ampla necessária.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Tabela comparativa de heterose esperada por sistema <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Raça pura:0% | Primeira cruza:100% | Three-Cross:100% | Cruza Múltipla:100% | Retrocruza:50% | Sintético 2 raças:50% | Sintético 3 raças:66,7% | Rotativo 2 raças:66,7% | Rotativo 3 raças:85,7%</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- FASE 5 -->
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-num">5</div>
-        <div class="phase-title">Seleção Animal e Melhoramento Genético</div>
-        <div class="phase-time">Questões discursivas</div>
-      </div>
-      <div class="topic-list">
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Herdabilidade: alta, média e baixa <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Alta: área olho de lombo, % gordura leite. Média: peso sobreano, peso desmama. Baixa: intervalo entre partos, resistência a parasitas, fertilidade.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">DEP — Diferença Esperada na Progênie <span class="topic-tag tag-high">Prioridade</span></div>
-            <div class="topic-detail">Potencial de transmissão genética. DEP +15kg PD = filhos 15kg acima da média. Acurácia: confiabilidade da estimativa (0 a 1). DEP Habilidade Materna: capacidade das filhas de criar o bezerro. gDEP: precisa de população de referência fenotípica.</div>
-          </div>
-        </div>
-        <div class="topic-item" onclick="toggleTopic(this)">
-          <div class="topic-check">✓</div>
-          <div class="topic-content">
-            <div class="topic-name">Seleção: massal, pedigree, pressão de seleção e intervalo entre gerações <span class="topic-tag tag-med">Médio</span></div>
-            <div class="topic-detail">Massal: desempenho individual. Pedigree: ancestrais. Pressão: % de animais selecionados. Intervalo menor = progresso genético/ano maior. Muitas características = menor ganho por característica.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
+    <div class="tb-user"><div class="tb-av">AN</div><span>anameuamor</span></div>
   </div>
 
-  <!-- EXERCÍCIOS -->
-  <div class="section" id="exercicios">
-    <div class="page-eyebrow">Banco de questões</div>
-    <h1 class="page-title">Exercícios</h1>
-    <p class="page-desc">Questões variadas organizadas por tema. Clique em "Verificar" para ver a resposta.</p>
-
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-n" id="stat-total">30</div><div class="stat-l">Questões disponíveis</div></div>
-      <div class="stat-card"><div class="stat-n" id="stat-respondidas">0</div><div class="stat-l">Respondidas</div></div>
-      <div class="stat-card"><div class="stat-n" id="stat-certas">0</div><div class="stat-l">Corretas</div></div>
+  <div class="app-body">
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+      <div class="sb-sec">
+        <div class="sb-head">Módulo 1</div>
+        <div class="sb-item on" onclick="goPage('p1')"><div class="sb-dot"></div>Introdução e Importância</div>
+        <div class="sb-item" onclick="goPage('p2')"><div class="sb-dot"></div>Brasil no Mundo</div>
+        <div class="sb-item" onclick="goPage('p3')"><div class="sb-dot"></div>Sistemas de Produção</div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-head">Módulo 2 — Indicadores</div>
+        <div class="sb-item" onclick="goPage('p4')"><div class="sb-dot"></div>O que são e para que servem</div>
+        <div class="sb-item" onclick="goPage('p5')"><div class="sb-dot"></div>Fórmulas e Cálculos</div>
+        <div class="sb-item" onclick="goPage('p6')"><div class="sb-dot"></div>Índices Zootécnicos</div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-head">Módulo 3 — Raças</div>
+        <div class="sb-item" onclick="goPage('p7')"><div class="sb-dot"></div>Bos taurus vs Bos indicus</div>
+        <div class="sb-item" onclick="goPage('p8')"><div class="sb-dot"></div>Raças Taurinas</div>
+        <div class="sb-item" onclick="goPage('p9')"><div class="sb-dot"></div>Raças Zebuínas</div>
+        <div class="sb-item" onclick="goPage('p10')"><div class="sb-dot"></div>Raças Sintéticas</div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-head">Módulo 4 — Cruzamentos</div>
+        <div class="sb-item" onclick="goPage('p11')"><div class="sb-dot"></div>Heterose e Fundamentos</div>
+        <div class="sb-item" onclick="goPage('p12')"><div class="sb-dot"></div>Sistemas de Cruzamento</div>
+        <div class="sb-item" onclick="goPage('p13')"><div class="sb-dot"></div>Tipos e Vantagens</div>
+        <div class="sb-item" onclick="goPage('p14')"><div class="sb-dot"></div>Tabela de Heterose</div>
+      </div>
+      <div class="sb-sec">
+        <div class="sb-head">Módulo 5 — Seleção</div>
+        <div class="sb-item" onclick="goPage('p15')"><div class="sb-dot"></div>Conceitos de Seleção</div>
+        <div class="sb-item" onclick="goPage('p16')"><div class="sb-dot"></div>Herdabilidade</div>
+        <div class="sb-item" onclick="goPage('p17')"><div class="sb-dot"></div>DEP e Melhoramento</div>
+      </div>
     </div>
 
-    <div class="filter-row">
-      <button class="filter-btn active" onclick="filtrarQ('all',this)">Todas</button>
-      <button class="filter-btn" onclick="filtrarQ('importancia',this)">Importância</button>
-      <button class="filter-btn" onclick="filtrarQ('indicadores',this)">Indicadores</button>
-      <button class="filter-btn" onclick="filtrarQ('racas',this)">Raças</button>
-      <button class="filter-btn" onclick="filtrarQ('cruzamentos',this)">Cruzamentos</button>
-      <button class="filter-btn" onclick="filtrarQ('selecao',this)">Seleção/DEP</button>
-    </div>
+    <!-- CONTENT -->
+    <div class="content">
 
-    <div id="q-container"></div>
+      <!-- P1: INTRODUÇÃO -->
+      <div class="page on" id="p1">
+        <div class="eyebrow">Módulo 1 · Aula 1</div>
+        <h1 class="pg-title">Introdução à Bovinocultura de Corte</h1>
+        <p class="pg-desc">Conceitos básicos, definição da atividade e sua importância econômica, social e alimentar.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>O que é bovinocultura de corte?</div>
+          <p>É a atividade pecuária voltada para a <strong>criação de bovinos com o objetivo principal de produzir carne</strong> para consumo humano. Diferencia-se da bovinocultura leiteira pelo foco produtivo, embora existam sistemas de dupla aptidão.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Importância econômica</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Geração de renda</div><div class="citem-val">Produz empregos diretos e indiretos em toda a cadeia produtiva.</div></div>
+            <div class="citem"><div class="citem-key">PIB agropecuário</div><div class="citem-val">Movimenta cadeias de ração, medicamentos, transporte, frigoríficos e couro.</div></div>
+            <div class="citem"><div class="citem-key">Exportações</div><div class="citem-val">A carne bovina gera entrada de divisas e fortalece a balança comercial.</div></div>
+            <div class="citem"><div class="citem-key">Desenvolvimento regional</div><div class="citem-val">Movimenta comércio, serviços, infraestrutura e arrecadação fiscal em regiões diversas.</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Importância social e alimentar</div>
+          <p><strong>Social:</strong> emprega mais de 7 milhões de trabalhadores, contribuindo para a permanência de famílias no meio rural.</p>
+          <p><strong>Alimentar:</strong> fornece carne rica em <strong>proteínas de alto valor biológico</strong>, ferro heme (alta biodisponibilidade), zinco e vitaminas do complexo B (especialmente B12).</p>
+          <p><strong>Uso da terra:</strong> grande parte da produção ocorre em sistemas a pasto — 84% da carne produzida destina-se ao consumo interno.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>O que é a cadeia produtiva da carne bovina?</div>
+          <p>Conjunto de etapas e setores envolvidos na produção: desde a <strong>criação dos animais</strong> (cria, recria, engorda) até o <strong>abate, processamento, distribuição e comercialização</strong> da carne. Inclui também insumos (ração, medicamentos, genética) e serviços (veterinários, transporte, frigoríficos).</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-red"></div>Principais desafios da atividade</div>
+          <ul>
+            <li>Melhorar produtividade e eficiência por hectare</li>
+            <li>Sustentabilidade ambiental (redução de emissões, desmatamento)</li>
+            <li>Manejo adequado de pastagens para evitar degradação</li>
+            <li>Controle sanitário (doenças, parasitas)</li>
+            <li>Atender exigências do mercado interno e externo (rastreabilidade, bem-estar animal)</li>
+          </ul>
+        </div>
+
+        <div class="hl">
+          <div class="hl-head">⚠ Conceito-chave</div>
+          <p><strong>Sustentabilidade na bovinocultura</strong> significa produzir carne de forma <strong>economicamente viável, ambientalmente correta e socialmente responsável</strong>, preservando recursos naturais para as gerações futuras.</p>
+        </div>
+      </div>
+
+      <!-- P2: BRASIL NO MUNDO -->
+      <div class="page" id="p2">
+        <div class="eyebrow">Módulo 1 · Aula 2</div>
+        <h1 class="pg-title">Brasil no Cenário Mundial</h1>
+        <p class="pg-desc">Dados de produção, exportação e distribuição regional do rebanho bovino brasileiro.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Por que o Brasil se destaca?</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Extensão territorial</div><div class="citem-val">Vasto território com diferentes biomas que permitem produção em todo o país.</div></div>
+            <div class="citem"><div class="citem-key">Clima favorável</div><div class="citem-val">Predominância de clima tropical favorece pastagens e raças zebuínas.</div></div>
+            <div class="citem"><div class="citem-key">Pastagens</div><div class="citem-val">Enorme disponibilidade de áreas de pastagem natural e cultivada.</div></div>
+            <div class="citem"><div class="citem-key">Tamanho do rebanho</div><div class="citem-val">2º maior rebanho bovino do mundo (superado apenas pela Índia — por questões culturais).</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Dados do setor (ABIEC 2016)</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Indicador</th><th>Valor</th></tr>
+              <tr><td>Rebanho bovino</td><td><strong>218,23 milhões de cabeças</strong></td></tr>
+              <tr><td>Área de pastagens</td><td>165 milhões de hectares</td></tr>
+              <tr><td>Abate por ano</td><td>36,9 milhões de cabeças</td></tr>
+              <tr><td>Produção de carne</td><td>9,14 milhões TEC</td></tr>
+              <tr><td>Exportação</td><td>1,88 milhão TEC (20,57%)</td></tr>
+              <tr><td>Mercado interno</td><td>7,26 milhões TEC (79,43%)</td></tr>
+              <tr><td>PIB da pecuária</td><td>R$ 504,86 bilhões</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Distribuição regional do rebanho</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Região</th><th>Estados</th><th>Cabeças</th><th>% Rebanho</th><th>Destaque</th></tr>
+              <tr><td><strong>Centro-Oeste</strong></td><td>GO, MT, MS, DF</td><td>72 mi</td><td><span class="badge b-red">35%</span></td><td>Maior produtora de carne — Cerrado e Pantanal</td></tr>
+              <tr><td><strong>Norte</strong></td><td>RO, AC, AM, PA, TO…</td><td>41 mi</td><td>20%</td><td>45% do território — sistemas ultra-extensivos</td></tr>
+              <tr><td><strong>Sudeste</strong></td><td>SP, MG, RJ, ES</td><td>39 mi</td><td>19%</td><td>+45% do leite produzido — alta variação tecnológica</td></tr>
+              <tr><td><strong>Nordeste</strong></td><td>BA, MA, CE, PI…</td><td>27 mi</td><td>13%</td><td>Caatinga — maioria dos estados é importadora</td></tr>
+              <tr><td><strong>Sul</strong></td><td>RS, SC, PR</td><td>28 mi</td><td>13,5%</td><td>Pastagens naturais no RS; cultivadas em SC e PR</td></tr>
+            </table>
+          </div>
+          <div class="info" style="margin-top:12px">
+            <div class="info-head">Características da região Sul (relevante para vocês!)</div>
+            <p>RS: pastagens naturais como suporte alimentar (44% da área). SC e PR: pastagens cultivadas predominam. Sistemas variados pelas condições edafoclimáticas distintas.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Características gerais da bovinocultura brasileira</div>
+          <ul>
+            <li><strong>Abre fronteiras agrícolas</strong> — adapta-se à pouca infraestrutura e baixa tecnologia</li>
+            <li><strong>Adapta-se a regiões impróprias para agricultura</strong> — aproveita 60% das terras mundiais inaptas para lavouras</li>
+            <li><strong>Utiliza resíduos agrícolas e industriais</strong> — valoriza coprodutos da agroindústria</li>
+            <li><strong>Produz carne exclusivamente com volumoso</strong> — competitivo em custo de produção</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- P3: SISTEMAS -->
+      <div class="page" id="p3">
+        <div class="eyebrow">Módulo 1 · Aula 3</div>
+        <h1 class="pg-title">Sistemas de Produção</h1>
+        <p class="pg-desc">Histórico da produção extensiva ao modelo atual e a incorporação de tecnologias.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Histórico</div>
+          <p>A bovinocultura no Brasil foi historicamente ligada à <strong>ocupação do território, manutenção e expansão das fronteiras agrícolas</strong>. O modelo predominante era de produção extensiva, usando novas áreas de terras antes improdutivas.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Atualidade</div>
+          <p>O setor está em processo de <strong>incorporação de tecnologias</strong> com reflexo positivo sobre a produtividade. O objetivo é obter <strong>maior eficiência produtiva</strong> por meio de mudanças tecnológicas organizadas em "sistemas e subsistemas".</p>
+          <div class="diff">
+            <div class="diff-col a">
+              <div class="diff-head">Sistemas Tradicionais</div>
+              <ul class="diff-list">
+                <li>Produção extensiva</li>
+                <li>Baixa lotação por hectare</li>
+                <li>Sem controle sanitário rigoroso</li>
+                <li>Sem melhoramento genético planejado</li>
+                <li>Idade ao abate: 42–54 meses</li>
+              </ul>
+            </div>
+            <div class="diff-col b">
+              <div class="diff-head">Sistemas Melhorados</div>
+              <ul class="diff-list">
+                <li>Intensificação e semi-intensificação</li>
+                <li>Maior lotação com pastagens melhoradas</li>
+                <li>Controle sanitário e nutricional</li>
+                <li>Melhoramento genético (DEP, cruzamentos)</li>
+                <li>Idade ao abate: 16–24 meses (ideal)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="hl">
+          <div class="hl-head">Interação Genótipo–Ambiente</div>
+          <p>O fenótipo = Genótipo + Ambiente. Determinados genótipos resultam em fenótipos distintos em ambientes diferentes. <strong>Ao iniciar um programa de cruzamento, não basta escolher o sistema — é preciso combinar a raça adequada ao ambiente disponível e ao mercado.</strong> Buscar um biótipo adequado à condição de criação.</p>
+        </div>
+      </div>
+
+      <!-- P4: O QUE SÃO INDICADORES -->
+      <div class="page" id="p4">
+        <div class="eyebrow">Módulo 2 · Aula 1</div>
+        <h1 class="pg-title">Indicadores Zootécnicos</h1>
+        <p class="pg-desc">O que são, para que servem e como interpretar os principais índices de produção.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Definição</div>
+          <p><strong>Indicadores pecuários</strong> são índices e parâmetros usados para <strong>medir o desempenho produtivo, reprodutivo, econômico e sanitário</strong> de um sistema pecuário. São a base para tomada de decisões técnicas e gerenciais na fazenda.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Para que servem?</div>
+          <ul>
+            <li>Avaliar resultados do rebanho ao longo do tempo</li>
+            <li>Identificar falhas no sistema de produção</li>
+            <li>Auxiliar na tomada de decisão gerencial</li>
+            <li>Comparar o desempenho com padrões de referência (atual, intermediário, ótimo)</li>
+            <li>Monitorar produtividade e rentabilidade</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Grupos de indicadores</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Reprodutivos</div><div class="citem-val">Taxa de prenhez, natalidade, desmame, intervalo entre partos, taxa de concepção, período de serviço.</div></div>
+            <div class="citem"><div class="citem-key">Produtivos</div><div class="citem-val">GMD, conversão alimentar, peso ao desmame, peso ao sobreano, idade ao abate, produtividade por hectare.</div></div>
+            <div class="citem"><div class="citem-key">Econômicos</div><div class="citem-val">Taxa de desfrute, produtividade por hectare (kg/ha/ano), custo de produção por arroba.</div></div>
+            <div class="citem"><div class="citem-key">Sanitários</div><div class="citem-val">Taxa de mortalidade (bezerros, adultos), incidência de doenças, eficácia dos protocolos sanitários.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P5: FÓRMULAS -->
+      <div class="page" id="p5">
+        <div class="eyebrow">Módulo 2 · Aula 2</div>
+        <h1 class="pg-title">Fórmulas e Cálculos</h1>
+        <p class="pg-desc">Todas as fórmulas que você precisa saber para a prova — com exemplos práticos.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Taxa de Natalidade</div>
+          <p>Porcentagem de bezerros nascidos em relação ao número de matrizes expostas à reprodução.</p>
+          <div class="formula">Taxa de natalidade = (nº de nascimentos ÷ nº de matrizes) × 100 <span>resultado em %</span></div>
+          <div class="info"><div class="info-head">Exemplo</div><p>500 vacas, 340 nascimentos → (340 ÷ 500) × 100 = <strong>68%</strong>. Valor atual médio: 60–65%. Nível intermediário: 70–75%. Ideal: 80–85%.</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Taxa de Mortalidade</div>
+          <p>Porcentagem de animais mortos em relação ao total do rebanho em determinado período.</p>
+          <div class="formula">Taxa de mortalidade = (nº de mortes ÷ total de animais) × 100 <span>resultado em %</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Taxa de Desmame</div>
+          <p>Porcentagem de bezerros desmamados em relação ao número de vacas expostas à reprodução. É afetada tanto pela natalidade quanto pela mortalidade pré-desmame.</p>
+          <div class="formula">Taxa de desmame = (nº desmamados ÷ nº matrizes expostas) × 100</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Ganho Médio Diário (GMD)</div>
+          <p>Ganho de peso diário de um animal em determinado período. Mede a eficiência de crescimento.</p>
+          <div class="formula">GMD = ganho de peso total ÷ número de dias <span>resultado em kg/dia</span></div>
+          <div class="info"><div class="info-head">Exemplo</div><p>Novilho pesava 280 kg e após 120 dias pesa 448 kg → (448−280) ÷ 120 = <strong>1,4 kg/dia</strong>.</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Conversão Alimentar</div>
+          <p>Quantidade de alimento necessária para produzir 1 kg de ganho de peso. Quanto menor, mais eficiente.</p>
+          <div class="formula">Conversão alimentar = consumo de alimento ÷ ganho de peso <span>ex: 6:1 (6 kg alimento por 1 kg ganho)</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Taxa de Desfrute (Abate)</div>
+          <p>Percentual de animais comercializados ou abatidos em relação ao rebanho total. Indica a eficiência do sistema em "converter" rebanho em produto.</p>
+          <div class="formula">Taxa de desfrute = (animais vendidos ou abatidos ÷ rebanho total) × 100</div>
+          <div class="info"><div class="info-head">Valores de referência</div><p>Atual: 15–17% | Intermediário: 24–25% | Desejado/ótimo: 40–42%</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Taxa de Lotação</div>
+          <p>Quantidade de animais ou unidades animais (UA) por hectare de pastagem.</p>
+          <div class="formula">Taxa de lotação = número de animais ÷ área (ha) <span>resultado em UA/ha</span></div>
+          <div class="info"><div class="info-head">Exemplo</div><p>800 animais em 400 ha → 800 ÷ 400 = <strong>2,0 UA/ha</strong>.</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Taxa de Prenhez</div>
+          <p>Porcentagem de fêmeas prenhes em relação ao total de fêmeas expostas à reprodução. Principal indicador de eficiência reprodutiva.</p>
+          <div class="formula">Taxa de prenhez = (fêmeas prenhes ÷ fêmeas expostas) × 100</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-purp"></div>Heterose (para a seção de cruzamentos)</div>
+          <p>Superioridade das progênies mestiças em relação à média dos pais para determinada característica.</p>
+          <div class="formula">Ht = (média dos mestiços − média dos pais) ÷ média dos pais × 100</div>
+        </div>
+      </div>
+
+      <!-- P6: ÍNDICES ZOOTÉCNICOS TABELA -->
+      <div class="page" id="p6">
+        <div class="eyebrow">Módulo 2 · Aula 3</div>
+        <h1 class="pg-title">Tabela de Índices Zootécnicos</h1>
+        <p class="pg-desc">Valores de referência para o rebanho bovino de corte — atual, intermediário e ótimo.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Estimativas dos principais índices de produtividade</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Indicador</th><th>Unidade</th><th>Atual (médio)</th><th>Nível 1 (intermediário)</th><th>Nível 2 (ótimo)</th></tr>
+              <tr><td>Idade do 1º parto</td><td>Meses</td><td>36–40</td><td>30–33</td><td><span class="badge b-green">24</span></td></tr>
+              <tr><td>Intervalo entre partos</td><td>Meses</td><td>18–20</td><td>16–17</td><td><span class="badge b-green">14–15</span></td></tr>
+              <tr><td>Taxa de natalidade</td><td>%</td><td>60–65</td><td>70–75</td><td><span class="badge b-green">80–85</span></td></tr>
+              <tr><td>Idade de abate</td><td>Meses</td><td>42–54</td><td>22–24</td><td><span class="badge b-green">16–18</span></td></tr>
+              <tr><td>Taxa de abate (desfrute)</td><td>%</td><td>15–17</td><td>24–25</td><td><span class="badge b-green">40–42</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="hl">
+          <div class="hl-head">Por que o desfrute é tão baixo no Brasil?</div>
+          <p>A baixa natalidade (60–65%), alto intervalo entre partos (18–20 meses) e idade de abate tardia (42–54 meses) fazem com que o rebanho acumule animais improdutivos. Melhorar esses índices é o caminho para aumentar a competitividade.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Indicadores de eficiência reprodutiva</div>
+          <p>Os principais indicadores que avaliam a eficiência reprodutiva são: <strong>taxa de prenhez, taxa de natalidade, taxa de desmame</strong> e <strong>intervalo entre partos</strong>. Todos estão interligados — melhorar um impacta positivamente os demais.</p>
+        </div>
+      </div>
+
+      <!-- P7: TAURUS VS INDICUS -->
+      <div class="page" id="p7">
+        <div class="eyebrow">Módulo 3 · Aula 1</div>
+        <h1 class="pg-title">Bos taurus vs Bos indicus</h1>
+        <p class="pg-desc">Diferenças morfológicas, fisiológicas e de adaptação entre as duas espécies de bovinos domésticos.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Classificação das raças bovinas</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Bos taurus taurus</div><div class="citem-val">Raças europeias (britânicas e continentais). Adaptadas ao clima temperado.</div></div>
+            <div class="citem"><div class="citem-key">Bos taurus indicus</div><div class="citem-val">Raças zebuínas, indianas. Adaptadas ao clima tropical.</div></div>
+            <div class="citem"><div class="citem-key">Tauríndicas (sintéticas)</div><div class="citem-val">Combinação genética das duas. Ex: Brangus, Braford, Canchim.</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Diferenças morfológicas principais</div>
+          <div class="diff">
+            <div class="diff-col a">
+              <div class="diff-head">Bos indicus (zebuíno)</div>
+              <ul class="diff-list">
+                <li>Presença de cupim sobre a cernelha</li>
+                <li>Cabeça comprida e estreita</li>
+                <li>Garupa mais estreita e inclinada</li>
+                <li>Membros mais compridos</li>
+                <li>Cauda comprida e fina</li>
+                <li>Pele solta, pregueada e fina</li>
+                <li>Pelos curtos, finos e densos</li>
+                <li>Aparelho digestivo de menor volume</li>
+                <li>Maior nº de glândulas sudoríparas — mais superficiais e funcionais</li>
+              </ul>
+            </div>
+            <div class="diff-col b">
+              <div class="diff-head">Bos taurus (europeu)</div>
+              <ul class="diff-list">
+                <li>Sem cupim (às vezes cangote nos machos)</li>
+                <li>Cabeça pequena, curta, larga</li>
+                <li>Garupa mais larga e horizontal</li>
+                <li>Membros mais curtos — musculatura mais aparente</li>
+                <li>Cauda curta e grossa</li>
+                <li>Pele agarrada, sem pregas, mais espessa</li>
+                <li>Pelos compridos e mais macios</li>
+                <li>Aparelho digestivo de maior volume</li>
+                <li>Menor nº de glândulas sudoríparas — mais profundas e menos funcionais</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Diferenças fisiológicas e de adaptação</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Característica</th><th>Bos indicus</th><th>Bos taurus</th></tr>
+              <tr><td>Adaptação climática</td><td>Tropical e subtropical</td><td>Temperado e frio</td></tr>
+              <tr><td>Tolerância ao calor</td><td>Alta — sem alterações fisiológicas</td><td>Baixa — altera ritmo respiratório e cardíaco</td></tr>
+              <tr><td>Resistência a parasitas</td><td>Alta (pelo curto, secreção sebácea)</td><td>Baixa</td></tr>
+              <tr><td>Exigência alimentar</td><td>Adapta-se a pastagens fibrosas</td><td>Alta — exige dieta de qualidade</td></tr>
+              <tr><td>Período de gestação</td><td>292 dias</td><td>282 dias</td></tr>
+              <tr><td>Temperamento</td><td>Nervoso</td><td>Mais dócil (britânicas)</td></tr>
+              <tr><td>Fertilidade</td><td>Média</td><td>Alta (britânicas) / variável (continentais)</td></tr>
+              <tr><td>Produção em condições mínimas</td><td>Alta</td><td>Baixa (britânicas: média)</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="hl">
+          <div class="hl-head">Ponto crucial para a prova</div>
+          <p>O <strong>Bos indicus</strong> tolera o calor pois possui <strong>maior número de glândulas sudoríparas superficiais e mais funcionais</strong>, pele pigmentada e pelos curtos (proteção UV e dissipação de calor). O <strong>Bos taurus</strong> tem menor número de glândulas e mais profundas — por isso sofre com o calor tropical.</p>
+        </div>
+      </div>
+
+      <!-- P8: RAÇAS TAURINAS -->
+      <div class="page" id="p8">
+        <div class="eyebrow">Módulo 3 · Aula 2</div>
+        <h1 class="pg-title">Raças Taurinas</h1>
+        <p class="pg-desc">Britânicas e continentais — características, aptidões e uso no Brasil.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Britânicas (Inglesas)</div>
+          <p><strong>Raças:</strong> Hereford, Shorthorn, Devon, Angus</p>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Porte</div><div class="citem-val">Médio</div></div>
+            <div class="citem"><div class="citem-key">Precocidade</div><div class="citem-val">Alta — atingem peso de abate e maturidade sexual mais cedo</div></div>
+            <div class="citem"><div class="citem-key">Fertilidade</div><div class="citem-val">Alta</div></div>
+            <div class="citem"><div class="citem-key">Qualidade de carcaça</div><div class="citem-val">Boa — marmoreio, maciez (especialmente Angus)</div></div>
+            <div class="citem"><div class="citem-key">Eficiência de manejo</div><div class="citem-val">Boa em condições mínimas</div></div>
+          </div>
+          <div class="info" style="margin-top:12px">
+            <div class="info-head">Angus — a mais importante no Brasil</div>
+            <p>Valorizada pela <strong>alta qualidade de carne, excelente marmoreio, maciez e precocidade</strong>. Muito usada em cruzamentos com Nelore para produção de carne premium.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Continentais (Francesas e Italianas)</div>
+          <p><strong>Francesas:</strong> Charolês, Blond'Aquitane, Limousin | <strong>Italianas:</strong> Chianina, Marchigiana</p>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Grupo</th><th>Porte</th><th>Precocidade</th><th>Ganho de peso</th><th>Manejo mínimo</th></tr>
+              <tr><td>Francesas</td><td>Grande</td><td>Tardias</td><td>Alta taxa de crescimento</td><td>Baixa eficiência</td></tr>
+              <tr><td>Italianas</td><td>Muito grande</td><td>Muito tardias</td><td>Grande desenvolvimento ponderal</td><td>Baixa eficiência</td></tr>
+            </table>
+          </div>
+          <p style="margin-top:10px;font-size:12px;color:#555">Continentais têm <strong>alta exigência alimentar</strong> e são recomendadas como <strong>touros terminais</strong> em cruzamentos three-cross, aproveitando seu potencial de crescimento sobre vacas F1 bem alimentadas.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-red"></div>Limitações no Brasil</div>
+          <ul>
+            <li>Menor resistência ao calor tropical</li>
+            <li>Sensíveis a ectoparasitas (carrapatos, moscas)</li>
+            <li>Alta exigência em qualidade de pastagem</li>
+            <li>Maior custo de manutenção por cabeça</li>
+            <li>Maior porte = menor lotação por hectare em pastagens de qualidade média</li>
+          </ul>
+        </div>
+
+        <div class="hl">
+          <div class="hl-head">Por que usar raças taurinas no Brasil?</div>
+          <p>Para <strong>melhorar qualidade de carne, precocidade e acabamento de carcaça</strong> em cruzamentos. A precocidade sexual e produtiva e o marmoreio são as principais contribuições genéticas das raças taurinas ao rebanho tropical.</p>
+        </div>
+      </div>
+
+      <!-- P9: RAÇAS ZEBUÍNAS -->
+      <div class="page" id="p9">
+        <div class="eyebrow">Módulo 3 · Aula 3</div>
+        <h1 class="pg-title">Raças Zebuínas</h1>
+        <p class="pg-desc">Bos indicus — as raças que dominam a pecuária tropical brasileira.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Características gerais do Bos indicus</div>
+          <ul>
+            <li>Originário da região da Índia</li>
+            <li>Fertilidade média (ponto fraco comparado às taurinas)</li>
+            <li>Temperamento nervoso</li>
+            <li>Tolerância ao calor tropical sem alterações fisiológicas</li>
+            <li>Resistência a ecto e endoparasitas</li>
+            <li>Adaptação a pastagens fibrosas de baixa qualidade</li>
+            <li>Alta produção em condições mínimas de manejo</li>
+            <li>Gestação de 292 dias</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Principais raças zebuínas</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Raça</th><th>Aptidão</th><th>Principais características</th></tr>
+              <tr><td><strong>Nelore</strong></td><td><span class="badge b-red">Corte</span></td><td>Principal raça de corte do Brasil. Rusticidade, resistência ao calor e parasitas, boa fertilidade, eficiência em pasto.</td></tr>
+              <tr><td><strong>Gir</strong></td><td><span class="badge b-blue">Leite</span></td><td>Principal zebuíno leiteiro. Base do Gir Leiteiro.</td></tr>
+              <tr><td><strong>Gir Leiteiro</strong></td><td><span class="badge b-blue">Leite</span></td><td>Selecionado para melhoramento leiteiro no Brasil.</td></tr>
+              <tr><td><strong>Guzerá</strong></td><td><span class="badge b-green">Dupla aptidão</span></td><td>Pode ser usado para carne e leite.</td></tr>
+              <tr><td><strong>Brahman</strong></td><td><span class="badge b-red">Corte</span></td><td>Origem americana (derivado de zebuínos indianos). Porte grande.</td></tr>
+              <tr><td><strong>Tabapuã</strong></td><td><span class="badge b-red">Corte</span></td><td>Raça nacional zebuína de corte.</td></tr>
+              <tr><td><strong>Indubrasil</strong></td><td><span class="badge b-red">Corte</span></td><td>Reconhecido pelo grande porte e força.</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="hl">
+          <div class="hl-head">Por que o Nelore domina?</div>
+          <p>O Nelore une <strong>resistência ao calor, boa fertilidade para um zebuíno, rusticidade excepcional e eficiência na produção a pasto</strong> em pastagens tropicais de Brachiaria — o que se encaixa perfeitamente nas condições do Brasil central.</p>
+        </div>
+      </div>
+
+      <!-- P10: SINTÉTICAS -->
+      <div class="page" id="p10">
+        <div class="eyebrow">Módulo 3 · Aula 4</div>
+        <h1 class="pg-title">Raças Sintéticas (Tauríndicas)</h1>
+        <p class="pg-desc">Raças formadas pela combinação genética de taurinos e zebuínos, buscando o melhor dos dois grupos.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-purp"></div>O que são?</div>
+          <p>São raças formadas pelo cruzamento entre <strong>Bos taurus e Bos indicus</strong>, com o objetivo de <strong>associar a rusticidade das zebuínas à produtividade das europeias</strong>. A composição mais comum é 3/8 indiana × 5/8 europeia.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Principais raças sintéticas</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Raça</th><th>Composição</th><th>Aptidão</th></tr>
+              <tr><td><strong>Canchim</strong></td><td>5/8 Charolês × 3/8 zebuíno</td><td>Corte</td></tr>
+              <tr><td><strong>Santa Gertrudis</strong></td><td>5/8 Shorthorn × 3/8 Brahman</td><td>Corte</td></tr>
+              <tr><td><strong>Brangus</strong></td><td>5/8 Angus × 3/8 Nelore</td><td>Corte</td></tr>
+              <tr><td><strong>Braford</strong></td><td>5/8 Hereford × 3/8 Nelore</td><td>Corte</td></tr>
+              <tr><td><strong>Simental</strong></td><td>Raça europeia — dupla aptidão</td><td>Carne e leite</td></tr>
+              <tr><td><strong>Normanda</strong></td><td>Raça europeia — dupla aptidão</td><td>Carne e leite</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Como se forma uma raça sintética?</div>
+          <p>Começa como cruzamento rotacional. Após atingir a composição racial desejada, realiza-se o <strong>acasalamento inter-se</strong> (mestiço × mestiço do mesmo grau de sangue = bimestiçagem).</p>
+          <div class="hl" style="margin-top:10px">
+            <div class="hl-head">Atenção — erro frequente</div>
+            <p>A formação de uma raça sintética <strong>NÃO dispensa o controle de acasalamentos</strong> após a primeira geração. Exige rigorosa seleção e controle de endogamia inter-se para manter uniformidade e as características desejadas.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Critérios para escolha de raça</div>
+          <ul>
+            <li>Objetivo de produção (carne, leite, duplo propósito)</li>
+            <li>Clima da região</li>
+            <li>Sistema de criação (extensivo, semi-intensivo, intensivo)</li>
+            <li>Exigência do mercado</li>
+            <li>Disponibilidade alimentar e qualidade de pastagem</li>
+            <li>Interação genótipo-ambiente</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- P11: HETEROSE -->
+      <div class="page" id="p11">
+        <div class="eyebrow">Módulo 4 · Aula 1</div>
+        <h1 class="pg-title">Heterose — Fundamentos</h1>
+        <p class="pg-desc">O vigor híbrido — o fenômeno genético central dos cruzamentos em bovinos de corte.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-purp"></div>O que é heterose?</div>
+          <p>É o <strong>vigor híbrido</strong>: a superioridade das progênies resultante do acasalamento entre animais de raças diferentes, em relação à <strong>média dos pais</strong>, para uma determinada característica.</p>
+          <div class="formula">Ht = (média dos mestiços − média dos pais) ÷ média dos pais × 100</div>
+          <p>Um resultado positivo indica superioridade dos filhos (heterose favorável). Características de <strong>baixa herdabilidade respondem mais à heterose</strong> — especialmente fertilidade e sobrevivência de bezerros.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Tipos de heterose</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Heterose individual (hI)</div><div class="citem-val">Melhora no desempenho do próprio animal mestiço em relação à média dos pais. Não pode ser atribuída a efeitos maternos.</div></div>
+            <div class="citem"><div class="citem-key">Heterose materna (hM)</div><div class="citem-val">Observada quando fêmeas mestiças são usadas como mães — melhor habilidade materna e fertilidade das vacas F1.</div></div>
+            <div class="citem"><div class="citem-key">Heterose paterna (hP)</div><div class="citem-val">Vantagem obtida com uso de touros mestiços em vez de puros — maior fertilidade masculina.</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Teorias genéticas que explicam a heterose</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Dominância</div><div class="citem-val">Raças puras são homozigotas dominantes para diferentes locos. A F1 teria maior proporção de genes dominantes favoráveis que qualquer raça pura.</div></div>
+            <div class="citem"><div class="citem-key">Sobredominância</div><div class="citem-val">O heterozigoto é superior a qualquer homozigoto por interação entre alelos do mesmo loco (heterose verdadeira) ou melhor balanço fisiológico.</div></div>
+            <div class="citem"><div class="citem-key">Epistasia</div><div class="citem-val">A heterose seria o resultado final de todas as interações gênicas não-alélicas (entre genes de locos diferentes).</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>O que a heterose melhora nos animais?</div>
+          <ul>
+            <li>Crescimento mais rápido e terneiros mais vigorosos ao nascer</li>
+            <li>Maior resistência a doenças da primeira idade</li>
+            <li>Maior precocidade sexual</li>
+            <li>Maior resistência à morte embrionária</li>
+            <li>Maior longevidade reprodutiva</li>
+            <li>Maior velocidade de ganho de peso</li>
+            <li>Maior peso dos terneiros no desmame</li>
+            <li>Mais kg de terneiros desmamados por vaca exposta</li>
+            <li>Maior habilidade materna das mães mestiças</li>
+          </ul>
+        </div>
+
+        <div class="hl">
+          <div class="hl-head">Condições para obter heterose máxima</div>
+          <p>A heterose é máxima quando se cruzam <strong>raças geneticamente distantes</strong> (como taurinos e zebuínos), pois a heterozigose gerada é maior. Raças próximas geneticamente geram menor heterose.</p>
+        </div>
+      </div>
+
+      <!-- P12: SISTEMAS DE CRUZAMENTO -->
+      <div class="page" id="p12">
+        <div class="eyebrow">Módulo 4 · Aula 2</div>
+        <h1 class="pg-title">Sistemas de Cruzamento</h1>
+        <p class="pg-desc">Os três grandes sistemas — simples, contínuo e rotacionado — e como funcionam na prática.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>O que buscam os sistemas de cruzamento?</div>
+          <ul>
+            <li>Utilização da heterose</li>
+            <li>Uso das diferenças entre raças quanto ao mérito genético aditivo</li>
+            <li>Aproveitamento da "complementariedade" de raças</li>
+            <li>Formação de novas raças ou novos grupos genéticos</li>
+          </ul>
+          <div class="info" style="margin-top:10px">
+            <div class="info-head">Sistema ideal — o que deveria ter</div>
+            <p>Fêmeas de reposição produzidas no próprio sistema · uso de fêmeas mestiças · exploração efetiva da heterose · sem interferir com a seleção · adaptação ao ambiente de criação.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>1. Cruzamento Simples (Industrial)</div>
+          <p>Acasalamento entre <strong>duas raças puras</strong> com produção da primeira geração de mestiços (F1). Heterose <strong>100%</strong>.</p>
+          <ul style="margin-top:8px">
+            <li>Machos e fêmeas F1 destinados ao abate (sistema terminal)</li>
+            <li>Necessita preservação de fêmeas puras para reposição (ou compra externa)</li>
+            <li>Exemplo: Touros Angus × Vacas Nelore → bezerros F1 (50% Angus + 50% Nelore)</li>
+          </ul>
+          <div class="hl" style="margin-top:10px">
+            <div class="hl-head">Principal desvantagem econômica</div>
+            <p>O produtor precisa <strong>manter rebanho puro paralelo</strong> para produzir matrizes de reposição, reduzindo o número de vacas disponíveis para o cruzamento produtivo.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>2. Cruzamento Contínuo (Absorvente)</div>
+          <p>Substituição gradual de uma raça por outra. O uso <strong>contínuo da raça introduzida</strong> produz animais cada vez mais puros ("puros por cruza" — PC).</p>
+          <ul style="margin-top:8px">
+            <li>Recomendado para quem quer introduzir genética europeia em rebanho zebuíno</li>
+            <li>Assegura preservação e melhoramento das populações existentes</li>
+            <li>Evita o desaparecimento de raças locais por cruzamentos comerciais indiscriminados</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>3. Cruzamento Rotacionado (Alternado Contínuo)</div>
+          <p>Utilização de <strong>duas ou três raças, alternando a raça paterna a cada geração</strong>. A mais comum: uma zebuína + uma europeia.</p>
+          <div class="tbl-wrap" style="margin-top:10px">
+            <table>
+              <tr><th>Sistema</th><th>Heterose estabilizada</th><th>Reposição</th></tr>
+              <tr><td>Rotacionado 2 raças</td><td><span class="badge b-warm">~66,7%</span></td><td>Interna — filhas do touro A cruzam com touro B e vice-versa</td></tr>
+              <tr><td>Rotacionado 3 raças</td><td><span class="badge b-green">~85,7%</span></td><td>Interna — 3 lotes separados com touro específico para cada</td></tr>
+            </table>
+          </div>
+          <div class="hl" style="margin-top:10px">
+            <div class="hl-head">Complexidade do rotacionado com 3 raças</div>
+            <p>Exige <strong>3 piquetes ou divisões de pasto separadas permanentemente</strong>, cada um com touro de raça específica (A, B ou C) com o lote correto de vacas. Alta exigência de infraestrutura e controle zootécnico — impraticável para pequenos produtores com monta natural.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- P13: TIPOS E VANTAGENS -->
+      <div class="page" id="p13">
+        <div class="eyebrow">Módulo 4 · Aula 3</div>
+        <h1 class="pg-title">Tipos Especiais e Vantagens/Desvantagens</h1>
+        <p class="pg-desc">Cruzamento terminal, three-cross, uso de touros F1 e populações compostas.</p>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-red"></div>Cruzamento Terminal</div>
+          <p>Caracteriza-se pelo <strong>abate de todos os machos e fêmeas</strong> oriundos do cruzamento. Pode participar do sistema simples ou rotacionado.</p>
+          <ul style="margin-top:8px">
+            <li><strong>Simples terminal:</strong> todos os F1 são abatidos</li>
+            <li><strong>Rotacionado terminal:</strong> fêmeas mais novas mantidas no rotacionado; as demais cruzadas com touro terminal — todos os produtos abatidos</li>
+            <li>Usa <strong>touros terminais de raça de grande porte</strong> (Charolês, Limousin, Chianina) para máximo ganho de peso</li>
+            <li>Uso de fêmeas F1 assegura os benefícios da heterose materna</li>
+          </ul>
+          <div class="hl" style="margin-top:10px">
+            <div class="hl-head">Three-Cross — melhor dos dois mundos</div>
+            <p>Touro de raça C (grande porte) sobre vacas F1 (A × B). A vaca F1 tem <strong>excelente fertilidade e habilidade materna</strong> (heterose materna), enquanto o produto final trirracial expressa heterose individual para ganho de peso. <strong>Todos os filhos devem ir ao abate</strong> — reter fêmeas destrói o sistema.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Uso de Touros F1</div>
+          <p>Touros mestiços usados em monta natural. Enquadra-se no simples ou no rotacionado.</p>
+          <ul style="margin-top:8px">
+            <li>Resultará em nível de heterozigose <strong>inferior</strong> ao obtido com reprodutores puros</li>
+            <li>Útil quando inseminação é inviável e monta com touros europeus é difícil</li>
+            <li>Possibilita uso máximo de heterose para fertilidade de machos</li>
+            <li>Flexível — permite ajuste de raça europeia conforme mercado</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-purp"></div>Populações Compostas</div>
+          <p>Começa como cruzamento rotacional. Após atingir a composição desejada, faz-se bimestiçagem (machos × fêmeas do mesmo grau de sangue).</p>
+          <ul style="margin-top:8px">
+            <li>Permite retenção da heterose para grande número de características</li>
+            <li>Após formação: manejo idêntico ao do rebanho puro — uso em pequenos rebanhos</li>
+            <li>Requer <strong>ampla base genética</strong> para evitar consanguinidade</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Rotacionado Terminal</div>
+          <p>45–50% das fêmeas cruzadas em sistema rotacionado (para gerar reposição). As restantes cruzadas com touro terminal (todos os filhos abatidos). Combina alto nível de heterose com complementariedade do touro terminal. Exige grande capacidade gerencial.</p>
+        </div>
+      </div>
+
+      <!-- P14: TABELA HETEROSE -->
+      <div class="page" id="p14">
+        <div class="eyebrow">Módulo 4 · Aula 4</div>
+        <h1 class="pg-title">Tabela de Heterose Esperada</h1>
+        <p class="pg-desc">Percentual de heterose esperado para cada sistema de cruzamento — item obrigatório para a prova.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-purp"></div>Heterose esperada por sistema</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Sistema</th><th>Heterose esperada (%)</th><th>Observação</th></tr>
+              <tr><td>Raça pura</td><td><span class="badge b-red">0%</span></td><td>Sem cruzamento, sem heterose</td></tr>
+              <tr><td>Primeira Cruza (A × B)</td><td><span class="badge b-green">100%</span></td><td>Máxima heterose — F1 de raças puras</td></tr>
+              <tr><td>Three-Cross [A × (B×C)]</td><td><span class="badge b-green">100%</span></td><td>Touro puro C sobre F1 → heterose máxima</td></tr>
+              <tr><td>Cruza Múltipla [(A×B) × (C×D)]</td><td><span class="badge b-green">100%</span></td><td>Quatro raças puras — heterose individual máxima</td></tr>
+              <tr><td>Retrocruza [A × (A×B)]</td><td><span class="badge b-warm">50%</span></td><td>Volta para uma raça — perde metade da heterose</td></tr>
+              <tr><td>Sintético 2 raças</td><td><span class="badge b-warm">50%</span></td><td>Bimestiçagem de 2 raças</td></tr>
+              <tr><td>Sintético 3 raças</td><td><span class="badge b-blue">66,7%</span></td><td>Bimestiçagem de 3 raças</td></tr>
+              <tr><td>Rotativo 2 raças</td><td><span class="badge b-blue">66,7%</span></td><td>Estabiliza após várias gerações</td></tr>
+              <tr><td>Rotativo 3 raças</td><td><span class="badge b-green">85,7%</span></td><td>Melhor balanço entre heterose e praticidade</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="hl">
+          <div class="hl-head">Como memorizar</div>
+          <p>Raça pura = 0 | F1 pura = 100 | Retrocruza / Sintético 2 = 50 | Rotativo 2 / Sintético 3 = 66,7 | Rotativo 3 = 85,7 | Three-Cross / Múltipla = 100</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Cruzamento Angus × Nelore — o mais usado no Brasil central</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Vaca Nelore</div><div class="citem-val">Adaptabilidade ao clima tropical, habilidade materna, resistência a parasitas, baixo custo de mantença.</div></div>
+            <div class="citem"><div class="citem-key">Bezerro F1</div><div class="citem-val">Maior velocidade de crescimento, marmoreio (qualidade Angus), eficiência alimentar — vigor híbrido.</div></div>
+            <div class="citem"><div class="citem-key">Composição genética</div><div class="citem-val">50% Angus + 50% Nelore — heterose de 100% na F1.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P15: SELEÇÃO -->
+      <div class="page" id="p15">
+        <div class="eyebrow">Módulo 5 · Aula 1</div>
+        <h1 class="pg-title">Conceitos de Seleção Animal</h1>
+        <p class="pg-desc">Seleção, métodos e ferramentas para o melhoramento genético do rebanho bovino.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>O que é seleção animal?</div>
+          <p>É o <strong>processo de escolha dos melhores animais para reprodução</strong>, visando transmitir características desejáveis às próximas gerações. Objetivo: melhorar geneticamente o rebanho, aumentando produtividade, eficiência e adaptação.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>Características selecionadas em bovinos de corte</div>
+          <ul><li>Ganho de peso (peso ao desmame, ao sobreano)</li><li>Precocidade sexual e produtiva</li><li>Fertilidade e eficiência reprodutiva</li><li>Qualidade de carcaça (área olho de lombo, rendimento, marmoreio)</li><li>Habilidade materna</li><li>Resistência a doenças e parasitas</li><li>Temperamento</li><li>Facilidade de parto</li></ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>Fenótipo vs Genótipo</div>
+          <div class="diff">
+            <div class="diff-col a">
+              <div class="diff-head">Fenótipo</div>
+              <ul class="diff-list"><li>Manifestação observável do animal</li><li>Resultado de Genótipo + Ambiente</li><li>O que você mede: peso, conformação, produção</li></ul>
+            </div>
+            <div class="diff-col b">
+              <div class="diff-head">Genótipo</div>
+              <ul class="diff-list"><li>Conjunto de genes do animal</li><li>O que pode ser transmitido aos filhos</li><li>Estimado pela DEP e registros de desempenho</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-purp"></div>Métodos de seleção</div>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Seleção massal</div><div class="citem-val">Escolha dos animais baseada APENAS no desempenho individual. Simples, mas ignora efeitos ambientais.</div></div>
+            <div class="citem"><div class="citem-key">Seleção por pedigree</div><div class="citem-val">Baseada no histórico genealógico e desempenho dos ancestrais. Útil quando o animal ainda não tem filhos.</div></div>
+            <div class="citem"><div class="citem-key">Seleção por progênie</div><div class="citem-val">Baseada no desempenho dos filhos (DEP). Mais precisa, mas demora mais para obter resultados.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-red"></div>Pressão de seleção e intervalo entre gerações</div>
+          <p><strong>Pressão de seleção:</strong> intensidade com que são escolhidos apenas os melhores para reprodução. Quanto maior a pressão (menor % selecionado), maior o ganho genético — mas precisa ser equilibrado com o tamanho do rebanho.</p>
+          <p><strong>Intervalo entre gerações:</strong> o ganho genético anual é <strong>inversamente proporcional ao intervalo entre gerações</strong>. Usar animais mais jovens no acasalamento acelera o ciclo genético.</p>
+          <div class="hl" style="margin-top:10px">
+            <div class="hl-head">Erro comum: selecionar muitas características ao mesmo tempo</div>
+            <p>Quanto maior o número de critérios simultâneos, menor a intensidade de seleção em cada um. Selecionar 8 características ao mesmo tempo reduz drasticamente o ganho genético individual. O ideal: focar em <strong>índices de seleção ponderados</strong> com as características de maior impacto econômico.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- P16: HERDABILIDADE -->
+      <div class="page" id="p16">
+        <div class="eyebrow">Módulo 5 · Aula 2</div>
+        <h1 class="pg-title">Herdabilidade</h1>
+        <p class="pg-desc">A proporção da variação de uma característica atribuída à genética — e como isso guia as estratégias de melhoramento.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>O que é herdabilidade (h²)?</div>
+          <p>É a <strong>proporção da variação fenotípica de uma característica que pode ser atribuída à variação genética</strong> (genes aditivos). Varia de 0 a 1 (ou 0 a 100%).</p>
+          <ul style="margin-top:8px">
+            <li>h² alta → o fenótipo reflete bem o genótipo → seleção direta é eficiente</li>
+            <li>h² baixa → variação ditada pelo ambiente → seleção direta é lenta → cruzamento é mais eficaz</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Classificação por nível de herdabilidade</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>Nível</th><th>h²</th><th>Características</th><th>Melhor estratégia</th></tr>
+              <tr><td><span class="badge b-green">Alta</span></td><td>> 0,40</td><td>Área de olho de lombo · % de gordura no leite · conformação de carcaça</td><td>Seleção dentro da raça — ganho rápido</td></tr>
+              <tr><td><span class="badge b-warm">Média</span></td><td>0,20–0,40</td><td>Peso ao sobreano · Peso à desmama</td><td>Seleção + Cruzamento</td></tr>
+              <tr><td><span class="badge b-red">Baixa</span></td><td>< 0,20</td><td>Intervalo entre partos · Resistência a parasitas · Taxa de fertilidade · Sobrevivência de bezerros</td><td>Melhoria ambiental (nutrição, sanidade) + Cruzamento</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="hl">
+          <div class="hl-head">Por que essa diferença importa?</div>
+          <p><strong>Alta herdabilidade</strong> → genes aditivos dominam → seleção massal e DEP são eficientes → melhorar dentro da raça.<br><br>
+          <strong>Baixa herdabilidade</strong> → ambiente > genética → fertilidade tem h² &lt; 0,15, o que significa que 85%+ da variação vem do ambiente → <strong>investir em nutrição, sanidade e conforto traz retorno muito mais rápido</strong> que seleção genética. Para ganho genético em características de baixa herdabilidade, use cruzamentos (heterose via dominância e epistasia).</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-red"></div>Caso prático: alto intervalo entre partos</div>
+          <p>Um técnico é chamado para resolver o problema. Período de serviço (h² &lt; 0,15). <strong>Recomendação imediata:</strong> melhora de manejo — nutrição, controle sanitário, redução de estresse. A seleção genética para essa característica seria lenta e ineficaz como solução imediata.</p>
+        </div>
+      </div>
+
+      <!-- P17: DEP -->
+      <div class="page" id="p17">
+        <div class="eyebrow">Módulo 5 · Aula 3</div>
+        <h1 class="pg-title">DEP e Melhoramento Genético</h1>
+        <p class="pg-desc">A principal ferramenta de seleção no melhoramento de bovinos de corte.</p>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-purp"></div>O que é DEP?</div>
+          <p><strong>Diferença Esperada na Progênie</strong> — indicador que estima o potencial genético de transmissão de uma característica de um animal para seus filhos, <strong>comparado a uma base de referência</strong> (touro com DEP zero).</p>
+          <div class="formula">DEP +15 kg PD → filhos serão em média 15 kg mais pesados à desmama que filhos de touro DEP zero</div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>DEPs mais importantes</div>
+          <div class="tbl-wrap">
+            <table>
+              <tr><th>DEP</th><th>O que mede</th><th>Unidade</th></tr>
+              <tr><td>PD — Peso à Desmama</td><td>Potencial de ganho dos filhos até o desmame</td><td>kg</td></tr>
+              <tr><td>PS — Peso ao Sobreano</td><td>Potencial de ganho dos filhos ao sobreano</td><td>kg</td></tr>
+              <tr><td>Habilidade Materna (HM)</td><td>Capacidade das FILHAS de produzir leite e cuidar do bezerro</td><td>kg (peso do bezerro)</td></tr>
+              <tr><td>Área Olho de Lombo (AOL)</td><td>Musculosidade da progênie</td><td>cm²</td></tr>
+              <tr><td>Espessura de Gordura (EG)</td><td>Acabamento de carcaça</td><td>mm</td></tr>
+              <tr><td>Perímetro Escrotal (PE)</td><td>Fertilidade (correlação com precocidade sexual)</td><td>cm</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-warm"></div>DEP de Habilidade Materna — por que em kg?</div>
+          <p>A DEP HM de um touro expressa a capacidade que as <strong>filhas</strong> desse touro terão de produzir leite e cuidar do bezerro. É medida em quilos porque estima o impacto que a produção de leite da mãe terá no <strong>peso do bezerro no desmame</strong>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-green"></div>Acurácia da DEP</div>
+          <p>Cada DEP vem acompanhada de um valor de <strong>acurácia (0 a 1)</strong>, que indica o grau de confiança na estimativa.</p>
+          <div class="clist">
+            <div class="citem"><div class="citem-key">Acurácia alta (ex: 0,95)</div><div class="citem-val">Alta confiabilidade — valor não sofrerá grandes alterações com novos filhos. Touro com muitos descendentes avaliados.</div></div>
+            <div class="citem"><div class="citem-key">Acurácia baixa (ex: 0,30)</div><div class="citem-val">Estimativa menos confiável — pode variar bastante. Touro jovem com poucos filhos avaliados.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-blue"></div>DEP Genômica (gDEP)</div>
+          <p>Usa marcadores de DNA para estimar o potencial genético, permitindo avaliação de animais jovens antes de terem filhos.</p>
+          <div class="hl" style="margin-top:8px">
+            <div class="hl-head">Atenção — erro frequente de prova</div>
+            <p>A gDEP <strong>NÃO dispensa</strong> a coleta de dados fenotípicos de campo. Precisa de uma "população de referência" com pesagens e ultrassonografia constantemente atualizados. Sem dados reais, as equações que cruzam marcadores de DNA com desempenho perdem precisão.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div class="dot dot-red"></div>Importância dos touros na seleção</div>
+          <p>Touros influenciam <strong>grande número de descendentes</strong> (monta natural: 25–35 vacas/touro/estação; IA: centenas). Isso acelera o melhoramento genético. Por isso, a escolha do touro é a decisão de maior impacto genético na fazenda.</p>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIOS PAGE -->
+      <div class="page" id="exercicios-page" style="max-width:800px">
+        <div class="eyebrow">Banco de questões</div>
+        <h1 class="pg-title">Exercícios</h1>
+        <p class="pg-desc">30 questões variadas com correção, gabarito e explicação. Filtre por tema.</p>
+        <div class="prog-row">
+          <div class="prog-card"><div class="prog-n" id="st-total">30</div><div class="prog-l">Questões</div></div>
+          <div class="prog-card"><div class="prog-n" id="st-resp">0</div><div class="prog-l">Respondidas</div></div>
+          <div class="prog-card"><div class="prog-n" id="st-certas">0</div><div class="prog-l">Corretas</div></div>
+          <div class="prog-card"><div class="prog-n" id="st-pct">—</div><div class="prog-l">Aproveitamento</div></div>
+        </div>
+        <div class="filter-row">
+          <button class="f-btn on" onclick="filtQ('all',this)">Todas</button>
+          <button class="f-btn" onclick="filtQ('imp',this)">Importância</button>
+          <button class="f-btn" onclick="filtQ('ind',this)">Indicadores</button>
+          <button class="f-btn" onclick="filtQ('rac',this)">Raças</button>
+          <button class="f-btn" onclick="filtQ('cruz',this)">Cruzamentos</button>
+          <button class="f-btn" onclick="filtQ('sel',this)">Seleção/DEP</button>
+        </div>
+        <div id="qbox"></div>
+      </div>
+
+    </div>
   </div>
 </div>
 
 <script>
-function doLogin(){
-  var l=document.getElementById('login-input').value.trim();
-  var s=document.getElementById('senha-input').value.trim();
-  var err=document.getElementById('login-error');
+function login(){
+  var l=document.getElementById('li').value.trim();
+  var s=document.getElementById('si').value.trim();
   if(l==='anameuamor'&&s==='teamoesquilo'){
-    err.style.display='none';
-    document.getElementById('login-screen').style.display='none';
-    document.getElementById('app-screen').style.display='block';
-    renderQuestoes('all');
+    document.getElementById('ls').style.display='none';
+    document.getElementById('app').style.display='block';
+    renderQ('all');
   } else {
-    err.style.display='block';
+    document.getElementById('lerr').style.display='block';
   }
 }
-document.addEventListener('keydown',function(e){if(e.key==='Enter'){doLogin();}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter')login();});
 
-function showSection(id){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  event.target.classList.add('active');
+var curPage='p1';
+function goPage(id){
+  document.getElementById(curPage).classList.remove('on');
+  document.querySelectorAll('.sb-item').forEach(function(el){el.classList.remove('on');});
+  document.getElementById(id).classList.add('on');
+  event.currentTarget.classList.add('on');
+  curPage=id;
+  document.querySelector('.content').scrollTop=0;
 }
 
-var topicsDone=0;var totalTopics=22;
-function toggleTopic(el){
-  el.classList.toggle('done');
-  topicsDone=document.querySelectorAll('.topic-item.done').length;
-  var pct=Math.round(topicsDone/totalTopics*100);
-  document.getElementById('prog-bar').style.width=pct+'%';
-  document.getElementById('prog-text').textContent=topicsDone+' de '+totalTopics+' tópicos concluídos';
-  document.getElementById('prog-pct').textContent=pct+'%';
+function showMain(which){
+  document.querySelectorAll('.tb-tab').forEach(function(t){t.classList.remove('on');});
+  event.target.classList.add('on');
+  if(which==='conteudo'){
+    document.getElementById('sidebar').style.display='block';
+    document.getElementById(curPage).classList.add('on');
+    document.getElementById('exercicios-page').classList.remove('on');
+  } else {
+    document.getElementById('sidebar').style.display='none';
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+    document.getElementById('exercicios-page').classList.add('on');
+  }
 }
 
-var respostas={};var certas=0;
-
-var questoes=[
-{id:1,tema:'importancia',tipo:'mc',texto:'Qual das alternativas NÃO é uma razão para o Brasil se destacar mundialmente na produção de carne bovina?',opcoes:['Grande extensão territorial e clima favorável','Disponibilidade de pastagens e tecnologia','Ausência total de importação de insumos agropecuários','Um dos maiores rebanhos bovinos do mundo'],correta:2,explicacao:'O Brasil usa intensamente insumos importados (medicamentos, genética, equipamentos). Os demais fatores — território, clima, pastagens e tamanho do rebanho — são reais e são citados como vantagens competitivas do setor.'},
-{id:2,tema:'importancia',tipo:'mc',texto:'Segundo os dados do ABIEC (2016), qual percentual da carne produzida no Brasil foi destinado ao mercado interno?',opcoes:['20,57%','50%','79,43%','84%'],correta:2,explicacao:'De acordo com o sumário ABIEC 2016, 79,43% (7,26 milhões TEC) foram para o mercado interno e apenas 20,57% (1,88 milhão TEC) para exportação. Outro dado da aula menciona 84% para consumo interno em período anterior.'},
-{id:3,tema:'importancia',tipo:'vf',texto:'A região Centro-Oeste é a maior produtora de carne bovina do Brasil, concentrando aproximadamente 35% do rebanho nacional (GO, MT, MS e DF).',opcoes:['Verdadeiro','Falso'],correta:0,explicacao:'Correto. O Centro-Oeste possui cerca de 72 milhões de cabeças (35% do rebanho nacional), sendo a maior produtora de carne. Os ecossistemas predominantes são o Cerrado e o Pantanal.'},
-{id:4,tema:'importancia',tipo:'mc',texto:'A bovinocultura de corte contribui para a alimentação humana principalmente por fornecer:',opcoes:['Carboidratos complexos e fibras vegetais','Proteínas de alto valor biológico, ferro, zinco e vitaminas do complexo B','Gorduras poli-insaturadas exclusivamente','Cálcio e vitamina D em maior quantidade que o leite'],correta:1,explicacao:'A carne bovina é reconhecida como fonte de proteínas de alto valor biológico (todos os aminoácidos essenciais), ferro heme (alta biodisponibilidade), zinco e vitaminas do complexo B (especialmente B12).'},
-{id:5,tema:'indicadores',tipo:'mc',texto:'Um rebanho possui 500 vacas expostas à reprodução. Nasceram 340 bezerros no período. Qual é a taxa de natalidade?',opcoes:['34%','60%','68%','85%'],correta:2,explicacao:'Taxa de natalidade = (nº de nascimentos ÷ nº de matrizes) × 100 = (340 ÷ 500) × 100 = 68%. Este valor está acima do atual médio nacional (60-65%) e próximo do nível intermediário (70-75%).'},
-{id:6,tema:'indicadores',tipo:'mc',texto:'Um novilho pesava 280 kg no início do confinamento e 448 kg após 120 dias. Qual é o Ganho Médio Diário (GMD)?',opcoes:['1,0 kg/dia','1,2 kg/dia','1,4 kg/dia','1,6 kg/dia'],correta:2,explicacao:'GMD = ganho de peso total ÷ número de dias = (448 − 280) ÷ 120 = 168 ÷ 120 = 1,4 kg/dia. Este é um excelente GMD para gado mestiço em confinamento com dieta de alto grão.'},
-{id:7,tema:'indicadores',tipo:'mc',texto:'Um produtor tem 800 animais em 400 hectares de pastagem. Qual é a taxa de lotação?',opcoes:['0,5 UA/ha','1,0 UA/ha','2,0 UA/ha','4,0 UA/ha'],correta:2,explicacao:'Taxa de lotação = número de animais ÷ área (ha) = 800 ÷ 400 = 2,0 animais (UA) por hectare. Em sistemas intensivos com pastagens melhoradas, é possível suportar 3-5 UA/ha.'},
-{id:8,tema:'indicadores',tipo:'mc',texto:'Qual indicador é definido como "a porcentagem de animais comercializados ou abatidos em relação ao rebanho total"?',opcoes:['Taxa de desmame','Taxa de mortalidade','Taxa de desfrute','Taxa de prenhez'],correta:2,explicacao:'A taxa de desfrute (ou taxa de abate) = (animais vendidos ou abatidos ÷ rebanho total) × 100. O valor atual médio é 15-17%, nível intermediário 24-25% e ideal 40-42%.'},
-{id:9,tema:'indicadores',tipo:'vf',texto:'Um menor intervalo entre partos é um indicativo negativo de eficiência reprodutiva do rebanho.',opcoes:['Verdadeiro','Falso'],correta:1,explicacao:'Falso. Um menor intervalo entre partos é um indicativo POSITIVO. O ideal é aproximar-se de 12 meses (1 parto por vaca por ano). O valor atual médio é de 18-20 meses; o nível desejado é 14-15 meses.'},
-{id:10,tema:'indicadores',tipo:'mc',texto:'Um animal consumiu 1.800 kg de matéria seca e ganhou 300 kg de peso no período. Qual é a conversão alimentar?',opcoes:['3,0 : 1','6,0 : 1','0,17 : 1','300 : 1'],correta:1,explicacao:'Conversão alimentar = consumo de alimento ÷ ganho de peso = 1.800 ÷ 300 = 6,0. Isso significa que o animal precisou consumir 6 kg de alimento para cada 1 kg ganho. Quanto menor, mais eficiente o animal.'},
-{id:11,tema:'racas',tipo:'mc',texto:'Qual das seguintes características NÃO pertence ao Bos indicus (zebuíno)?',opcoes:['Presença de cupim sobre a cernelha','Maior número de glândulas sudoríparas superficiais e funcionais','Ausência de cupim e musculatura mais aparente','Resistência a ectoparasitas por secreção sebácea repelente'],correta:2,explicacao:'A "ausência de cupim e musculatura mais aparente" descreve o Bos taurus. O Bos indicus possui cupim, pele solta e pregueada, glândulas sudoríparas mais numerosas e superficiais, e resistência a parasitas pelo pelo curto e secreção sebácea.'},
-{id:12,tema:'racas',tipo:'mc',texto:'As raças britânicas (Hereford, Angus, Shorthorn) se diferenciam das raças continentais (Charolês, Limousin) principalmente por:',opcoes:['Maior porte e maior exigência alimentar','Menor precocidade e maior eficiência em condições mínimas de manejo','Tamanho médio, maior precocidade e melhor eficiência em condições mínimas','Maior desenvolvimento ponderal e menor fertilidade'],correta:2,explicacao:'As raças britânicas têm tamanho médio, são mais precoces, têm alta fertilidade e boa eficiência mesmo em condições mínimas de manejo. As continentais (Charolês, Limousin, Chianina) são de grande porte, tardias e têm alta exigência alimentar.'},
-{id:13,tema:'racas',tipo:'mc',texto:'Qual raça zebuína é a mais utilizada no Brasil para produção de carne e por quê?',opcoes:['Gir, por sua alta produção leiteira adaptada ao calor','Brahman, por ser originária dos EUA e bem adaptada','Nelore, por sua rusticidade, resistência ao calor e parasitas, e boa fertilidade em sistemas extensivos','Guzerá, por ser de dupla aptidão e apresentar maior ganho de peso'],correta:2,explicacao:'O Nelore é a raça zebuína dominante no Brasil devido à sua excepcional resistência ao calor tropical e parasitas, boa fertilidade, rusticidade e eficiência em produção a pasto — características ideais para o clima tropical brasileiro.'},
-{id:14,tema:'racas',tipo:'vf',texto:'O cruzamento Angus × Nelore combina a rusticidade e adaptação tropical do Angus com a qualidade de carne e precocidade do Nelore.',opcoes:['Verdadeiro','Falso'],correta:1,explicacao:'Falso. É o contrário: a rusticidade e adaptação tropical vêm do NELORE (zebuíno), enquanto a qualidade de carne, o marmoreio e a precocidade vêm do ANGUS (taurino britânico). Os bezerros F1 combinam essas características com vigor híbrido.'},
-{id:15,tema:'racas',tipo:'mc',texto:'O Bos taurus apresenta gestação de ____ dias, enquanto o Bos indicus apresenta gestação de ____ dias.',opcoes:['272 / 282','282 / 292','292 / 302','265 / 275'],correta:1,explicacao:'O Bos taurus (europeu) tem gestação de 282 dias. O Bos indicus (zebuíno) tem gestação de 292 dias, aproximadamente 10 dias mais longa. Esse dado é importante pois influencia o intervalo entre partos.'},
-{id:16,tema:'cruzamentos',tipo:'mc',texto:'No cruzamento simples (industrial) entre touros Angus (A) e vacas Nelore (B), qual é a composição genética esperada e o percentual de heterose nos bezerros F1?',opcoes:['75%A / 25%B — heterose de 50%','50%A / 50%B — heterose de 100%','25%A / 75%B — heterose de 75%','50%A / 50%B — heterose de 67%'],correta:1,explicacao:'Cada progenitor puro sangue contribui com exatamente 50% de sua carga genética. A F1 resultante de raças puras distantes tem heterozigose máxima, gerando 100% de heterose esperada. Esta é a maior vantagem do cruzamento simples.'},
-{id:17,tema:'cruzamentos',tipo:'mc',texto:'Qual sistema de cruzamento estabiliza a heterose em aproximadamente 85,7% da heterose máxima nas gerações avançadas?',opcoes:['Cruzamento simples (industrial)','Cruzamento rotacionado com duas raças','Cruzamento rotacionado com três raças','Cruzamento absorvente (contínuo)'],correta:2,explicacao:'O cruzamento rotacionado com TRÊS raças estabiliza a heterose em ~85,7%. O rotacionado com DUAS raças estabiliza em ~66,7%. O cruzamento simples dá 100% na F1, mas não é mantido nas gerações seguintes sem raças puras.'},
-{id:18,tema:'cruzamentos',tipo:'mc',texto:'A principal DESVANTAGEM econômica do cruzamento simples terminal para quem não compra reposição externa é:',opcoes:['Animais F1 têm qualidade inferior ao puro','A necessidade de manter um rebanho puro paralelo para produzir matrizes de reposição','O alto custo da inseminação artificial nas raças europeias','A baixa adaptação dos animais F1 ao clima tropical'],correta:1,explicacao:'O produtor precisa reservar parte de seu plantel como rebanho puro de uma das raças para gerar as fêmeas de reposição. Isso reduz o número de vacas disponíveis para o cruzamento industrial produtivo e aumenta o custo operacional.'},
-{id:19,tema:'cruzamentos',tipo:'vf',texto:'No sistema de cruzamento Three-Cross (terminal com três raças), as fêmeas nascidas do cruzamento final podem ser retidas como matrizes para manter a continuidade do sistema.',opcoes:['Verdadeiro','Falso'],correta:1,explicacao:'Falso. Em um sistema terminal de três raças, TODOS os animais (machos e fêmeas) devem ser abatidos. Reter fêmeas trirraciais como matrizes destrói o padrão genético do sistema, gera descontrole genético e reduz o ganho econômico com a venda de lotes uniformes.'},
-{id:20,tema:'cruzamentos',tipo:'mc',texto:'A fórmula para cálculo da heterose é:',opcoes:['Ht = (média dos pais − média dos mestiços) ÷ média dos mestiços × 100','Ht = (média dos mestiços − média dos pais) ÷ média dos pais × 100','Ht = média dos mestiços ÷ média dos pais','Ht = (média dos mestiços + média dos pais) ÷ 2'],correta:1,explicacao:'Ht = (média dos mestiços − média dos pais) ÷ média dos pais × 100. Um resultado positivo indica superioridade dos mestiços (heterose positiva). Características de baixa herdabilidade (fertilidade, sobrevivência) respondem mais ao vigor híbrido.'},
-{id:21,tema:'cruzamentos',tipo:'mc',texto:'Qual afirmação sobre o cruzamento rotacionado com duas raças é INCORRETA?',opcoes:['As fêmeas de reposição podem ser produzidas dentro do próprio sistema','Existem simultaneamente animais com ~67% de uma raça e 33% da outra','A heterose se estabiliza em 100% nas gerações avançadas','É operacionalmente mais simples que o sistema rotacionado com três raças'],correta:2,explicacao:'A heterose NÃO se estabiliza em 100%. No sistema rotacionado com duas raças, ela se estabiliza em ~66,7% (não 100%). A heterose de 100% só ocorre na primeira cruza (F1) entre raças puras. Todas as demais afirmativas são corretas.'},
-{id:22,tema:'selecao',tipo:'mc',texto:'O que representa uma DEP de +15 kg para Peso à Desmama (PD) em um touro?',opcoes:['O touro pesa 15 kg a mais que a média da raça','Seus filhos serão 15 kg mais pesados ao desmame que os filhos de um touro com DEP zero','A progênie terá 15% mais eficiência no uso da pastagem','O touro tem 15 kg a mais de músculo que a média'],correta:1,explicacao:'A DEP indica o potencial de transmissão genética COMPARADO A UMA BASE DE REFERÊNCIA. DEP +15 kg PD significa que, sob as mesmas condições, os filhos desse touro serão, EM MÉDIA, 15 kg mais pesados na desmama que os de um touro com DEP zero.'},
-{id:23,tema:'selecao',tipo:'mc',texto:'Por que características de baixa herdabilidade (como fertilidade) respondem melhor ao CRUZAMENTO do que à seleção dentro da raça?',opcoes:['Porque o ambiente não afeta características de baixa herdabilidade','Porque a variação fenotípica é quase toda genética nestas características','Porque apresentam alto vigor híbrido (heterose) por dominância e epistasia em cruzamentos entre raças distantes','Porque são mais fáceis de medir fenotipicamente'],correta:2,explicacao:'Características de baixa herdabilidade têm variação fenotípica ditada quase totalmente pelo ambiente (>85%). A seleção direta é pouco eficaz. Já o cruzamento entre raças geneticamente distantes provoca alta heterose por dominância e epistasia — um ganho rápido e expressivo.'},
-{id:24,tema:'selecao',tipo:'mc',texto:'Um pecuarista seleciona seus animais para 8 características econômicas simultaneamente. O impacto dessa decisão é:',opcoes:['Maior ganho genético total pelo efeito cumulativo','Redução drástica no ganho genético de cada característica individual','Aumento da acurácia das DEPs para todas as características','Nenhum impacto, pois as características são independentes'],correta:1,explicacao:'Quanto maior o número de critérios selecionados simultaneamente, menor a intensidade de seleção em cada um. O ganho genético individual é drasticamente reduzido. O ideal é focar em índices ponderados com as características de maior impacto econômico real no sistema.'},
-{id:25,tema:'selecao',tipo:'vf',texto:'A DEP Genômica (gDEP) dispensa completamente a coleta de dados fenotípicos de campo (pesagens, ultrassonografia) dos animais.',opcoes:['Verdadeiro','Falso'],correta:1,explicacao:'Falso. A gDEP precisa de uma "população de referência" com dados fenotípicos reais (pesagens, ultrassonografia, etc.) constantemente atualizados. Sem esses dados de campo, as equações que cruzam marcadores de DNA com desempenho animal perdem precisão.'},
-{id:26,tema:'selecao',tipo:'mc',texto:'Qual das características bovinas apresenta ALTA herdabilidade, respondendo bem à seleção dentro da própria raça?',opcoes:['Taxa de fertilidade','Resistência a parasitas','Área de olho de lombo','Intervalo entre partos'],correta:2,explicacao:'A área de olho de lombo tem ALTA herdabilidade (assim como % de gordura no leite). Características de alta herdabilidade dependem de genes aditivos, e o desempenho individual reflete o valor genético, tornando a seleção massal eficiente. Fertilidade e resistência a parasitas têm baixa herdabilidade.'},
-{id:27,tema:'cruzamentos',tipo:'dissertativa',texto:'Explique por que o cruzamento entre touros Angus e vacas Nelore é amplamente utilizado no Brasil central. Cite UMA vantagem da vaca e UMA vantagem do bezerro F1.',gabarito:'VACA NELORE: excelente adaptabilidade ao clima tropical, habilidade materna, resistência a parasitas e baixo custo de manutenção em pastagens fibrosas.\n\nBEZERRO F1: maior velocidade de crescimento (ganho de peso), melhor qualidade de carne com marmoreio (característica Angus), maior eficiência alimentar e vigor híbrido (heterose individual). Combina a precocidade do Angus com a rusticidade herdada da mãe.'},
-{id:28,tema:'selecao',tipo:'dissertativa',texto:'Um técnico é contratado para melhorar a eficiência reprodutiva de um rebanho com alto intervalo entre partos. Sabendo que essa característica tem herdabilidade h² < 0,15, qual deve ser a recomendação prioritária e por quê?',gabarito:'A recomendação IMEDIATA deve ser melhoria do AMBIENTE: nutrição, sanidade (controle de doenças, parasitas) e conforto animal.\n\nJUSTIFICATIVA: Características de baixa herdabilidade (h² < 0,15) têm sua variação fenotípica ditada quase 85% pelo ambiente e apenas 15% pela genética. Investir em melhorias de manejo e nutrição traz retorno rápido e expressivo. A seleção genética direta seria lenta e ineficaz para essa característica.'},
-{id:29,tema:'indicadores',tipo:'dissertativa',texto:'Explique o que é a "taxa de desfrute" e por que o Brasil atual (15-17%) está distante do nível desejado (40-42%). Quais indicadores zootécnicos influenciam diretamente esse índice?',gabarito:'TAXA DE DESFRUTE: percentual de animais abatidos/vendidos em relação ao rebanho total. Indica a eficiência em "converter" o rebanho em produto final.\n\nPOR QUE É BAIXA: a baixa natalidade (60-65%), alta mortalidade de bezerros, intervalo entre partos longo (18-20 meses) e idade de abate tardia (42-54 meses) fazem com que o rebanho "acumule" animais improdutivos.\n\nINDICADORES QUE INFLUENCIAM: taxa de natalidade, taxa de mortalidade, taxa de desmame, intervalo entre partos e idade ao abate.'},
-{id:30,tema:'racas',tipo:'dissertativa',texto:'Compare as principais diferenças morfológicas e fisiológicas entre Bos indicus e Bos taurus que explicam suas diferentes adaptações climáticas.',gabarito:'BOS INDICUS (adaptado ao calor tropical):\n• Cupim sobre a cernelha, pele solta e pregueada\n• Maior número de glândulas sudoríparas, mais superficiais e funcionais → melhor termorregulação\n• Pelos curtos e secreção sebácea repelente → resistência a ectoparasitas\n• Pele pigmentada → proteção à radiação UV\n• Aparelho digestivo de menor volume → menos energia gasta em mantença\n\nBOS TAURUS (adaptado ao frio/temperado):\n• Sem cupim, musculatura mais aparente\n• Menos glândulas sudoríparas, mais profundas → pouca eficiência no calor\n• Pelos mais macios e longos → proteção ao frio\n• Aparelho digestivo de maior volume → maior capacidade digestiva de dietas de alta qualidade\n• Gestação de 282 dias (vs 292 do zebu)'},
+var QS=[
+{id:1,t:'imp',tipo:'mc',q:'Qual das alternativas NÃO é razão para o Brasil se destacar mundialmente na produção de carne bovina?',ops:['Grande extensão territorial e clima favorável','Disponibilidade de pastagens e tecnologia','Ausência total de importação de insumos agropecuários','Um dos maiores rebanhos bovinos do mundo'],c:2,exp:'O Brasil usa intensamente insumos importados. Os demais fatores — território, clima, pastagens e tamanho do rebanho — são reais e reconhecidos como vantagens competitivas do setor.'},
+{id:2,t:'imp',tipo:'mc',q:'Segundo os dados do ABIEC (2016), qual percentual da carne produzida no Brasil foi destinado ao mercado interno?',ops:['20,57%','50%','79,43%','84%'],c:2,exp:'De acordo com o sumário ABIEC 2016, 79,43% (7,26 milhões TEC) foram para o mercado interno e 20,57% (1,88 milhão TEC) para exportação.'},
+{id:3,t:'imp',tipo:'vf',q:'A região Centro-Oeste é a maior produtora de carne bovina do Brasil, concentrando aproximadamente 35% do rebanho nacional.',ops:['Verdadeiro','Falso'],c:0,exp:'Correto. O Centro-Oeste possui cerca de 72 milhões de cabeças (35% do rebanho). Ecossistemas: Cerrado e Pantanal.'},
+{id:4,t:'imp',tipo:'mc',q:'A bovinocultura de corte contribui para a alimentação humana principalmente por fornecer:',ops:['Carboidratos complexos e fibras vegetais','Proteínas de alto valor biológico, ferro, zinco e vitaminas do complexo B','Gorduras poli-insaturadas exclusivamente','Cálcio e vitamina D em maior quantidade que o leite'],c:1,exp:'A carne bovina é fonte de proteínas de alto valor biológico, ferro heme (alta biodisponibilidade), zinco e vitaminas do complexo B, especialmente B12.'},
+{id:5,t:'ind',tipo:'mc',q:'Um rebanho possui 500 vacas expostas à reprodução e 340 bezerros nasceram. Qual é a taxa de natalidade?',ops:['34%','60%','68%','85%'],c:2,exp:'Taxa de natalidade = (340 ÷ 500) × 100 = 68%. Atual médio: 60–65%. Intermediário: 70–75%. Ideal: 80–85%.'},
+{id:6,t:'ind',tipo:'mc',q:'Um novilho pesava 280 kg no início do confinamento e 448 kg após 120 dias. Qual é o Ganho Médio Diário?',ops:['1,0 kg/dia','1,2 kg/dia','1,4 kg/dia','1,6 kg/dia'],c:2,exp:'GMD = (448 − 280) ÷ 120 = 168 ÷ 120 = 1,4 kg/dia. Excelente desempenho para gado mestiço em confinamento.'},
+{id:7,t:'ind',tipo:'mc',q:'Um produtor tem 800 animais em 400 hectares de pastagem. Qual é a taxa de lotação?',ops:['0,5 UA/ha','1,0 UA/ha','2,0 UA/ha','4,0 UA/ha'],c:2,exp:'Taxa de lotação = 800 ÷ 400 = 2,0 UA/ha.'},
+{id:8,t:'ind',tipo:'mc',q:'Qual é a taxa de desfrute (abate) considerada no nível "ótimo/desejado" para a bovinocultura de corte brasileira?',ops:['15–17%','24–25%','30–35%','40–42%'],c:3,exp:'O valor atual médio é 15–17%; intermediário: 24–25%; ótimo: 40–42%. O Brasil está longe do nível ideal.'},
+{id:9,t:'ind',tipo:'vf',q:'Um menor intervalo entre partos é um indicativo negativo de eficiência reprodutiva do rebanho.',ops:['Verdadeiro','Falso'],c:1,exp:'Falso. Menor intervalo é indicativo POSITIVO. O ideal é 14–15 meses (próximo de 1 parto por vaca por ano). O atual médio é 18–20 meses.'},
+{id:10,t:'ind',tipo:'mc',q:'Um animal consumiu 1.800 kg de matéria seca e ganhou 300 kg no período. Qual é a conversão alimentar?',ops:['3,0 : 1','6,0 : 1','0,17 : 1','300 : 1'],c:1,exp:'Conversão alimentar = 1.800 ÷ 300 = 6,0. Significa 6 kg de alimento para cada 1 kg ganho. Quanto menor, mais eficiente.'},
+{id:11,t:'rac',tipo:'mc',q:'Qual das seguintes características NÃO pertence ao Bos indicus?',ops:['Presença de cupim sobre a cernelha','Maior número de glândulas sudoríparas superficiais e funcionais','Ausência de cupim e musculatura mais aparente','Resistência a ectoparasitas por secreção sebácea repelente'],c:2,exp:'"Ausência de cupim e musculatura mais aparente" descreve o Bos taurus. O Bos indicus tem cupim, pele solta, mais glândulas sudoríparas superficiais e secreção sebácea repelente.'},
+{id:12,t:'rac',tipo:'mc',q:'As raças britânicas se diferenciam das continentais principalmente por:',ops:['Maior porte e maior exigência alimentar','Menor precocidade e menor eficiência em condições mínimas','Tamanho médio, maior precocidade e melhor eficiência em condições mínimas','Maior desenvolvimento ponderal e menor fertilidade'],c:2,exp:'Britânicas: porte médio, precoces, boa fertilidade e eficientes mesmo em condições mínimas de manejo. Continentais: grande porte, tardias, alta exigência alimentar.'},
+{id:13,t:'rac',tipo:'mc',q:'Qual raça zebuína é a mais utilizada no Brasil para produção de carne?',ops:['Gir, por alta produção leiteira adaptada ao calor','Brahman, por ser originária dos EUA','Nelore, por rusticidade, resistência ao calor, parasitas e boa fertilidade em sistemas extensivos','Guzerá, por ser de dupla aptidão'],c:2,exp:'O Nelore domina por resistência ao calor tropical, parasitas, boa fertilidade para zebuíno, rusticidade e eficiência em pastagens tropicais.'},
+{id:14,t:'rac',tipo:'vf',q:'O cruzamento Angus × Nelore combina a rusticidade e adaptação tropical do Angus com a qualidade de carne e precocidade do Nelore.',ops:['Verdadeiro','Falso'],c:1,exp:'Falso. A rusticidade vem do NELORE. A qualidade de carne, marmoreio e precocidade vêm do ANGUS. É o contrário do que a questão afirma.'},
+{id:15,t:'rac',tipo:'mc',q:'O Bos taurus apresenta gestação de ___ dias e o Bos indicus de ___ dias.',ops:['272 / 282','282 / 292','292 / 302','265 / 275'],c:1,exp:'Bos taurus: 282 dias. Bos indicus: 292 dias. O zebuíno tem gestação ~10 dias mais longa, o que influencia o intervalo entre partos.'},
+{id:16,t:'cruz',tipo:'mc',q:'No cruzamento simples entre touros Angus (A) e vacas Nelore (B), qual é a composição genética e a heterose esperada nos bezerros F1?',ops:['75%A / 25%B — 50% heterose','50%A / 50%B — 100% heterose','25%A / 75%B — 75% heterose','50%A / 50%B — 67% heterose'],c:1,exp:'Cada progenitor puro sangue contribui com 50% de sua carga genética. A F1 de raças puras distantes tem heterozigose máxima → 100% de heterose esperada.'},
+{id:17,t:'cruz',tipo:'mc',q:'Qual sistema de cruzamento estabiliza a heterose em aproximadamente 85,7%?',ops:['Cruzamento simples industrial','Rotacionado com duas raças','Rotacionado com três raças','Cruzamento absorvente contínuo'],c:2,exp:'O rotacionado com TRÊS raças estabiliza em ~85,7%. Com DUAS raças: ~66,7%. O simples dá 100% na F1, mas precisa de raças puras para continuar.'},
+{id:18,t:'cruz',tipo:'mc',q:'A principal desvantagem econômica do cruzamento simples terminal é:',ops:['Animais F1 têm qualidade inferior ao puro','Necessidade de manter rebanho puro paralelo para produzir matrizes de reposição','Alto custo da inseminação artificial','Baixa adaptação dos animais F1 ao clima tropical'],c:1,exp:'O produtor precisa reservar parte do plantel como rebanho puro para gerar fêmeas de reposição, reduzindo o número de vacas disponíveis para o cruzamento produtivo.'},
+{id:19,t:'cruz',tipo:'vf',q:'No sistema Three-Cross (terminal com três raças), as fêmeas nascidas podem ser retidas como matrizes para continuidade do sistema.',ops:['Verdadeiro','Falso'],c:1,exp:'Falso. TODOS os animais devem ir ao abate. Reter fêmeas trirraciais destrói o padrão genético do sistema e reduz o ganho econômico com lotes uniformes.'},
+{id:20,t:'cruz',tipo:'mc',q:'A fórmula da heterose é:',ops:['(média pais − média mestiços) ÷ média mestiços × 100','(média mestiços − média pais) ÷ média pais × 100','média mestiços ÷ média pais','(média mestiços + média pais) ÷ 2'],c:1,exp:'Ht = (média dos mestiços − média dos pais) ÷ média dos pais × 100. Resultado positivo indica superioridade dos mestiços.'},
+{id:21,t:'cruz',tipo:'mc',q:'Qual afirmação sobre o cruzamento rotacionado com duas raças é INCORRETA?',ops:['Fêmeas de reposição são produzidas dentro do sistema','Existem simultaneamente animais com ~67% de uma raça e 33% da outra','A heterose se estabiliza em 100% nas gerações avançadas','É operacionalmente mais simples que o rotacionado com três raças'],c:2,exp:'A heterose NÃO se estabiliza em 100%. Estabiliza em ~66,7%. Os 100% só ocorrem na primeira cruza entre raças puras.'},
+{id:22,t:'sel',tipo:'mc',q:'O que representa uma DEP de +15 kg para Peso à Desmama em um touro?',ops:['O touro pesa 15 kg a mais que a média da raça','Seus filhos serão em média 15 kg mais pesados ao desmame que filhos de touro com DEP zero','A progênie terá 15% mais eficiência no pasto','O touro tem 15 kg a mais de músculo'],c:1,exp:'A DEP compara o potencial de transmissão com uma base de referência (DEP zero). +15 kg PD significa que, nas mesmas condições, os filhos serão em MÉDIA 15 kg mais pesados no desmame.'},
+{id:23,t:'sel',tipo:'mc',q:'Por que características de baixa herdabilidade (como fertilidade) respondem melhor ao cruzamento do que à seleção dentro da raça?',ops:['O ambiente não afeta características de baixa herdabilidade','A variação fenotípica é quase toda genética nessas características','Apresentam alto vigor híbrido (heterose) por dominância e epistasia em cruzamentos entre raças distantes','São mais fáceis de medir fenotipicamente'],c:2,exp:'h² baixa = variação ditada pelo ambiente (>85%). A seleção direta é ineficaz. O cruzamento entre raças distantes provoca alta heterose via dominância e epistasia — ganho rápido e expressivo para essas características.'},
+{id:24,t:'sel',tipo:'mc',q:'Um pecuarista seleciona animais para 8 características econômicas simultaneamente. O impacto é:',ops:['Maior ganho genético total pelo efeito cumulativo','Redução drástica do ganho genético de cada característica individual','Aumento da acurácia das DEPs','Nenhum impacto — características são independentes'],c:1,exp:'Quanto mais critérios simultâneos, menor a intensidade de seleção em cada um. Ganho genético individual é drasticamente reduzido. O ideal: índices ponderados com poucas características de maior impacto econômico.'},
+{id:25,t:'sel',tipo:'vf',q:'A DEP Genômica (gDEP) dispensa completamente a coleta de dados fenotípicos de campo dos animais.',ops:['Verdadeiro','Falso'],c:1,exp:'Falso. A gDEP precisa de "população de referência" com dados fenotípicos reais (pesagens, ultrassonografia) constantemente atualizados. Sem eles, as equações DNA × desempenho perdem precisão.'},
+{id:26,t:'sel',tipo:'mc',q:'Qual característica bovina apresenta ALTA herdabilidade?',ops:['Taxa de fertilidade','Resistência a parasitas','Área de olho de lombo','Intervalo entre partos'],c:2,exp:'Área de olho de lombo tem ALTA herdabilidade (junto com % gordura no leite). Fertilidade e resistência a parasitas têm baixa herdabilidade. Intervalo entre partos também é baixo.'},
+{id:27,t:'cruz',tipo:'diss',q:'Explique por que o cruzamento Angus × Nelore é amplamente utilizado no Brasil central. Cite UMA vantagem da vaca Nelore e UMA do bezerro F1.',gab:'VACA NELORE: excelente adaptabilidade ao clima tropical, habilidade materna e resistência a parasitas — baixo custo de manutenção em pastagens fibrosas do Cerrado.\n\nBEZERRO F1: maior velocidade de crescimento, melhor qualidade de carne com marmoreio (herança Angus), eficiência alimentar e vigor híbrido (heterose individual). Combina a precocidade do Angus com a rusticidade herdada da mãe Nelore.'},
+{id:28,t:'sel',tipo:'diss',q:'Um técnico é contratado para melhorar o alto intervalo entre partos de um rebanho. Sabendo que essa característica tem h² < 0,15, qual deve ser a recomendação prioritária e por quê?',gab:'RECOMENDAÇÃO IMEDIATA: melhora do AMBIENTE — nutrição adequada (especialmente no pré e pós-parto), controle sanitário rigoroso e redução de estresse.\n\nJUSTIFICATIVA: h² < 0,15 significa que 85%+ da variação fenotípica do intervalo entre partos é causada pelo ambiente, não pela genética. Portanto, investir em manejo e nutrição traz retorno muito mais rápido do que a seleção genética, que seria lenta e pouco eficaz para essa característica.'},
+{id:29,t:'ind',tipo:'diss',q:'Explique a taxa de desfrute e por que o Brasil atual (15–17%) está distante do nível desejado (40–42%). Quais indicadores influenciam diretamente esse índice?',gab:'TAXA DE DESFRUTE: percentual de animais abatidos/vendidos em relação ao rebanho total. Indica eficiência em converter o rebanho em produto final.\n\nPOR QUE É BAIXA: baixa natalidade (60–65%), alta mortalidade de bezerros, intervalo entre partos longo (18–20 meses) e idade de abate tardia (42–54 meses) fazem o rebanho acumular animais improdutivos.\n\nINDICADORES QUE INFLUENCIAM DIRETAMENTE: taxa de natalidade, taxa de mortalidade (bezerros e adultos), taxa de desmame, intervalo entre partos e idade ao abate.'},
+{id:30,t:'rac',tipo:'diss',q:'Compare as principais diferenças morfológicas e fisiológicas entre Bos indicus e Bos taurus que explicam suas diferentes adaptações climáticas.',gab:'BOS INDICUS (tropical):\n• Cupim, pele solta e pregueada, pelos curtos e densos\n• Maior número de glândulas sudoríparas superficiais e funcionais → melhor termorregulação\n• Pelos curtos e secreção sebácea repelente → resistência a ectoparasitas\n• Pele pigmentada → proteção UV\n• Gestação de 292 dias\n\nBOS TAURUS (temperado):\n• Sem cupim, musculatura mais aparente, pelos compridos\n• Menor número de glândulas sudoríparas, mais profundas e menos funcionais → sofre no calor\n• Alta susceptibilidade a ectoparasitas\n• Grande capacidade digestiva — maior exigência alimentar\n• Gestação de 282 dias'},
 ];
 
-var respondidas=0;
+var resps={};var resp_n=0;var certas_n=0;var sels={};
 
-function renderQuestoes(filtro){
-  var container=document.getElementById('q-container');
-  container.innerHTML='';
-  var filtered=filtro==='all'?questoes:questoes.filter(q=>q.tema===filtro);
-  document.getElementById('stat-total').textContent=filtered.length;
-  filtered.forEach(function(q,i){
-    var card=document.createElement('div');
-    card.className='q-card';
-    card.dataset.tema=q.tema;
-    card.dataset.qid=q.id;
-    var tagColor={'importancia':'background:#e8f0ea;color:#2d5a3d','indicadores':'background:#fdf6e3;color:#8b6914','racas':'background:#eef4fb;color:#1a4a7a','cruzamentos':'background:#fdf0ef;color:#c0392b','selecao':'background:#f3effe;color:#4a2080'}[q.tema]||'';
-    var tagLabel={'importancia':'Importância','indicadores':'Indicadores','racas':'Raças','cruzamentos':'Cruzamentos','selecao':'Seleção/DEP'}[q.tema]||q.tema;
-    var tipoLabel={'mc':'Múltipla escolha','vf':'Verdadeiro/Falso','dissertativa':'Dissertativa'}[q.tipo]||'';
-    var html='<div class="q-meta"><span class="q-num">Q'+q.id+'</span><span class="q-theme" style="'+tagColor+'">'+tagLabel+'</span><span class="q-type">'+tipoLabel+'</span><span class="q-correct-badge" id="badge-'+q.id+'"></span></div>';
-    html+='<div class="q-text">'+q.texto+'</div>';
+function renderQ(f){
+  var box=document.getElementById('qbox');
+  box.innerHTML='';
+  var qs=f==='all'?QS:QS.filter(function(q){return q.t===f;});
+  document.getElementById('st-total').textContent=qs.length;
+  qs.forEach(function(q){
+    var div=document.createElement('div');
+    div.className='q-card';
+    div.dataset.qid=q.id;
+    var tmap={'imp':'Importância','ind':'Indicadores','rac':'Raças','cruz':'Cruzamentos','sel':'Seleção/DEP'};
+    var tclr={'imp':'background:var(--accl);color:var(--acc)','ind':'background:var(--warml);color:var(--warm)','rac':'background:var(--bluel);color:var(--blue)','cruz':'background:var(--redl);color:var(--red)','sel':'background:var(--purpl);color:var(--purp)'};
+    var tmap2={'mc':'Múltipla escolha','vf':'Verdadeiro/Falso','diss':'Dissertativa'};
+    var html='<div class="q-meta"><span class="q-n">Q'+q.id+'</span><span class="q-theme-tag" style="'+tclr[q.t]+'">'+tmap[q.t]+'</span><span style="font-size:10px;color:var(--muted)">'+tmap2[q.tipo]+'</span><span class="q-badge" id="badge'+q.id+'"></span></div>';
+    html+='<div class="q-text">'+q.q+'</div>';
     if(q.tipo==='mc'||q.tipo==='vf'){
-      html+='<div class="q-options">';
-      q.opcoes.forEach(function(op,j){
-        var letra=['A','B','C','D'][j];
-        html+='<div class="q-opt" id="opt-'+q.id+'-'+j+'" onclick="selecionarOpt('+q.id+','+j+')"><span class="q-opt-letter">'+letra+'</span>'+op+'</div>';
-      });
-      html+='</div>';
-      html+='<div class="q-actions"><button class="q-btn primary" onclick="verificarMC('+q.id+','+q.correta+')">Verificar</button><button class="q-btn" onclick="toggleExplicacao(\'exp-'+q.id+'\')">Ver explicação</button></div>';
-      html+='<div class="q-explain" id="exp-'+q.id+'">'+q.explicacao+'</div>';
+      html+='<div class="q-opts">';
+      var ltrs=['A','B','C','D'];
+      q.ops.forEach(function(op,j){html+='<div class="q-opt" id="opt'+q.id+'_'+j+'" onclick="selOpt('+q.id+','+j+')"><span class="opt-ltr">'+ltrs[j]+'</span>'+op+'</div>';});
+      html+='</div><div class="q-acts"><button class="q-btn prim" id="vbtn'+q.id+'" onclick="verifyMC('+q.id+','+q.c+')">Verificar</button><button class="q-btn" onclick="toggleEl(\'exp'+q.id+'\')">Ver explicação</button></div>';
+      html+='<div class="q-exp" id="exp'+q.id+'">'+q.exp+'</div>';
     } else {
-      html+='<div class="q-dissertativa"><textarea placeholder="Escreva sua resposta aqui..." id="ta-'+q.id+'"></textarea></div>';
-      html+='<div class="q-actions"><button class="q-btn" onclick="toggleGabarito(\'gab-'+q.id+'\')">Ver gabarito</button></div>';
-      html+='<div class="gabarito" id="gab-'+q.id+'"><strong>Resposta esperada:</strong>'+q.gabarito.replace(/\n/g,'<br>')+'</div>';
+      html+='<div class="q-diss"><textarea placeholder="Escreva sua resposta..." id="ta'+q.id+'"></textarea><div class="q-acts"><button class="q-btn" onclick="toggleEl(\'gab'+q.id+'\')">Ver gabarito</button></div></div>';
+      html+='<div class="gabarito" id="gab'+q.id+'"><strong>Resposta esperada:</strong>'+q.gab.replace(/\n/g,'<br>')+'</div>';
     }
-    card.innerHTML=html;
-    container.appendChild(card);
+    div.innerHTML=html;
+    box.appendChild(div);
   });
 }
 
-var selecoes={};
-function selecionarOpt(qid,j){
-  var card=document.querySelector('[data-qid="'+qid+'"]');
-  card.querySelectorAll('.q-opt').forEach(function(o,i){
-    o.classList.remove('selected');
-  });
-  document.getElementById('opt-'+qid+'-'+j).classList.add('selected');
-  selecoes[qid]=j;
+function selOpt(qid,j){
+  document.querySelectorAll('[id^="opt'+qid+'_"]').forEach(function(o){o.classList.remove('sel');});
+  document.getElementById('opt'+qid+'_'+j).classList.add('sel');
+  sels[qid]=j;
 }
-
-function verificarMC(qid,correta){
-  var sel=selecoes[qid];
-  if(sel===undefined){alert('Selecione uma opção!');return;}
-  var badge=document.getElementById('badge-'+qid);
-  var card=document.querySelector('[data-qid="'+qid+'"]');
-  card.querySelectorAll('.q-opt').forEach(function(o,i){
+function verifyMC(qid,correta){
+  var sel=sels[qid];
+  if(sel===undefined){return;}
+  var badge=document.getElementById('badge'+qid);
+  document.querySelectorAll('[id^="opt'+qid+'_"]').forEach(function(o,i){
     o.onclick=null;
-    if(i===correta){o.classList.add('correct');}
-    else if(i===sel&&sel!==correta){o.classList.add('wrong');}
+    if(i===correta)o.className='q-opt reveal-ok';
+    else if(i===sel&&sel!==correta)o.className='q-opt nok';
   });
-  if(!respostas[qid]){
-    respostas[qid]=sel===correta;
-    respondidas++;
-    if(sel===correta)certas++;
-    document.getElementById('stat-respondidas').textContent=respondidas;
-    document.getElementById('stat-certas').textContent=certas;
+  if(!resps[qid]){
+    resps[qid]=sel===correta;resp_n++;
+    if(sel===correta)certas_n++;
+    document.getElementById('st-resp').textContent=resp_n;
+    document.getElementById('st-certas').textContent=certas_n;
+    var pct=Math.round(certas_n/resp_n*100);
+    document.getElementById('st-pct').textContent=pct+'%';
   }
   badge.classList.add('show');
-  if(sel===correta){badge.textContent='✓ Correta';badge.className='q-correct-badge show ok';}
-  else{badge.textContent='✗ Errada';badge.className='q-correct-badge show nok';}
-  document.getElementById('exp-'+qid).classList.add('show');
-  card.querySelector('.q-btn.primary').disabled=true;
+  if(sel===correta){badge.textContent='✓ Correta';badge.className='q-badge show ok';}
+  else{badge.textContent='✗ Errada';badge.className='q-badge show nok';}
+  document.getElementById('exp'+qid).classList.add('show');
+  var btn=document.getElementById('vbtn'+qid);
+  if(btn)btn.disabled=true;
 }
-
-function toggleExplicacao(id){
-  document.getElementById(id).classList.toggle('show');
-}
-function toggleGabarito(id){
-  document.getElementById(id).classList.toggle('show');
-}
-
-function filtrarQ(filtro,btn){
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  renderQuestoes(filtro);
-  respostas={};respondidas=0;certas=0;
-  document.getElementById('stat-respondidas').textContent=0;
-  document.getElementById('stat-certas').textContent=0;
-  selecoes={};
+function toggleEl(id){document.getElementById(id).classList.toggle('show');}
+function filtQ(f,btn){
+  document.querySelectorAll('.f-btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  resps={};resp_n=0;certas_n=0;sels={};
+  document.getElementById('st-resp').textContent=0;
+  document.getElementById('st-certas').textContent=0;
+  document.getElementById('st-pct').textContent='—';
+  renderQ(f);
 }
 </script>
 </body>
